@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Premios Nuevo Ramal 2026 — Wrapped Interactivo</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,700&display=swap"
+    rel="stylesheet"
+    crossorigin="anonymous"
+  />
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+
+  <style>
+    :root {
+      --preview-w: 360px;
+      --preview-h: 640px;
+      --preview-scale: 0.3333333;
+      --active-accent: #1db954;
+    }
+
+    @media (max-width: 440px) {
+      :root {
+        --preview-w: 324px;
+        --preview-h: 576px;
+        --preview-scale: 0.3;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #0a0a0e;
+      color: #f4f4f6;
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ===== Sticky Top Header ===== */
+    .studio-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(10, 10, 14, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .header-top {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-block h1 {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 19px;
+      letter-spacing: -0.2px;
+      color: #ffffff;
+    }
+
+    .brand-block p {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.65);
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-ghost {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-zip {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      background: #1db954;
+      color: #06140b;
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 12.5px;
+      letter-spacing: 0.3px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      transition: transform 0.14s ease, background 0.14s ease, opacity 0.14s ease;
+    }
+
+    .btn-zip:hover:not(:disabled) {
+      background: #25d366;
+      transform: translateY(-1px);
+    }
+
+    .btn-zip:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .zip-status {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #ffe600;
+    }
+
+    /* ===== Quick-Jump Member Pills ===== */
+    .member-nav-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 6px 20px 12px 20px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .member-nav-wrap::-webkit-scrollbar {
+      display: none;
+    }
+
+    .member-pill {
+      flex: 0 0 auto;
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.78);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .member-pill:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    .member-pill.active {
+      background: var(--pill-bg, #1db954);
+      color: var(--pill-fg, #0a0a0a);
+      border-color: transparent;
+      transform: scale(1.03);
+    }
+
+    /* ===== Swipe Controls Bar ===== */
+    .swipe-bar {
+      max-width: 720px;
+      margin: 18px auto 6px auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .swipe-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: #171720;
+      color: #ffffff;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 9px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .swipe-btn:hover:not(:disabled) {
+      background: #252534;
+    }
+
+    .swipe-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .swipe-indicator {
+      text-align: center;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.72);
+      font-weight: 700;
+    }
+
+    .swipe-indicator span {
+      color: #ffffff;
+    }
+
+    /* ===== Horizontal Swipe Carousel ===== */
+    .carousel-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .carousel-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .slide {
+      flex: 0 0 100%;
+      width: 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      padding: 12px 18px 80px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ===== Card Preview + Export Button ===== */
+    .card-stage-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      width: var(--preview-w);
+    }
+
+    .preview-frame {
+      width: var(--preview-w);
+      height: var(--preview-h);
+      border-radius: 24px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #121212;
+    }
+
+    .preview-scaler {
+      width: 1080px;
+      height: 1920px;
+      transform: scale(var(--preview-scale));
+      transform-origin: top left;
+    }
+
+    .btn-png {
+      appearance: none;
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: #181822;
+      color: #ffffff;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn-png:hover:not(:disabled) {
+      background: #262636;
+      transform: translateY(-1px);
+    }
+
+    .btn-png:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    /* ===== Rich Dossier Below Each Card ===== */
+    .dossier {
+      width: 100%;
+      max-width: 720px;
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .dossier-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .dossier-banner h2 {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 18px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--d-accent);
+    }
+
+    .dossier-banner span {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .fun-fact {
+      background: rgba(255, 255, 255, 0.05);
+      border-left: 4px solid var(--d-accent);
+      border-radius: 0 14px 14px 0;
+      padding: 14px 16px;
+      font-size: 14.5px;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .kpi-box {
+      background: #14141d;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+
+    .kpi-val {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 22px;
+      color: var(--d-accent);
+      line-height: 1.1;
+    }
+
+    .kpi-lbl {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: rgba(255, 255, 255, 0.62);
+      margin-top: 5px;
+    }
+
+    .panel {
+      background: #14141d;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 18px;
+      padding: 18px 20px;
+    }
+
+    .panel-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.58);
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .panel-title strong {
+      color: var(--d-accent);
+      letter-spacing: 0.5px;
+    }
+
+    /* Monthly Bar Chart */
+    .month-chart {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 6px;
+      align-items: end;
+      height: 130px;
+      padding-top: 18px;
+    }
+
+    .m-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+      gap: 5px;
+    }
+
+    .m-val {
+      font-size: 10px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .m-bar-wrap {
+      width: 100%;
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .m-bar {
+      width: 100%;
+      min-height: 4px;
+      border-radius: 6px 6px 2px 2px;
+      background: rgba(255, 255, 255, 0.2);
+      transition: height 0.3s ease;
+    }
+
+    .m-bar.peak {
+      background: var(--d-accent);
+      box-shadow: 0 0 14px rgba(255, 255, 255, 0.18);
+    }
+
+    .m-lbl {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    /* Breakdown Mini Stats */
+    .mini-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+      gap: 10px;
+    }
+
+    .mini-stat {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .mini-stat .v {
+      font-weight: 700;
+      font-size: 16px;
+      color: #ffffff;
+    }
+
+    .mini-stat .k {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.58);
+    }
+
+    /* Two-column split for Words + Mentions */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .word-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .word-tag {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .word-tag span {
+      color: var(--d-accent);
+      margin-left: 4px;
+    }
+
+    .mention-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mention-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mention-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .mention-bar-bg {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.09);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mention-bar-fill {
+      height: 100%;
+      background: var(--d-accent);
+      border-radius: 999px;
+    }
+
+    /* Extra Quotes */
+    .extra-quotes {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .eq-item {
+      background: rgba(255, 255, 255, 0.05);
+      border-left: 4px solid var(--d-accent);
+      border-radius: 0 12px 12px 0;
+      padding: 12px 14px;
+    }
+
+    .eq-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+
+    .eq-head strong {
+      color: var(--d-accent);
+    }
+
+    .eq-head span {
+      color: rgba(255, 255, 255, 0.52);
+    }
+
+    .eq-text {
+      font-size: 14.5px;
+      font-style: italic;
+      line-height: 1.38;
+      color: #ffffff;
+    }
+
+    /* ===== Global Ranking Modal ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #13131b;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 22px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 24px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .modal-head h2 {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 20px;
+    }
+
+    .records-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+
+    .records-table th,
+    .records-table td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .records-table th {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    .records-table td:last-child {
+      font-weight: 700;
+      color: #1db954;
+    }
+
+    /* ===== Off-screen Export Stage (Exact 1080x1920, Zero Transform) ===== */
+    #export-stage {
+      position: fixed;
+      left: -99999px;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* ===== 1080x1920 Wrapped Card System ===== */
+    .wrapped-card {
+      width: 1080px;
+      height: 1920px;
+      position: relative;
+      overflow: hidden;
+      font-family: 'DM Sans', sans-serif;
+      background: linear-gradient(155deg, var(--bg1) 0%, var(--bg2) 100%);
+      color: var(--text-on-bg);
+    }
+
+    .bg-art {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .card-inner {
+      position: relative;
+      z-index: 2;
+      width: 1080px;
+      height: 1920px;
+      padding: 60px 64px 50px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-pill {
+      background: var(--card-bg);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 24px;
+      letter-spacing: 3px;
+      padding: 15px 26px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .num-badge {
+      background: var(--accent);
+      color: var(--accent-text);
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 28px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      letter-spacing: 1px;
+    }
+
+    .hero-header {
+      margin-top: 22px;
+    }
+
+    .aka {
+      font-size: 27px;
+      font-weight: 700;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      opacity: 0.92;
+      margin-bottom: 4px;
+    }
+
+    .name {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 124px;
+      line-height: 0.93;
+      letter-spacing: -3px;
+      text-transform: uppercase;
+    }
+
+    .award-ribbon {
+      margin-top: 22px;
+      background: var(--accent);
+      color: var(--accent-text);
+      padding: 20px 28px;
+      border-radius: 22px;
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 31px;
+      line-height: 1.18;
+      letter-spacing: -0.4px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24);
+    }
+
+    .main-card {
+      margin-top: 26px;
+      background: var(--card-bg);
+      color: #ffffff;
+      border-radius: 38px;
+      padding: 40px 44px 38px 44px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .stat-block {
+      border-bottom: 2px solid rgba(255, 255, 255, 0.13);
+      padding-bottom: 24px;
+    }
+
+    .hero-stat {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 128px;
+      line-height: 0.92;
+      color: var(--stat-color);
+      letter-spacing: -3px;
+    }
+
+    .hero-label {
+      margin-top: 8px;
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 999px;
+    }
+
+    .blurb {
+      margin-top: 24px;
+      font-size: 31px;
+      line-height: 1.38;
+      color: rgba(255, 255, 255, 0.94);
+      font-weight: 400;
+    }
+
+    .blurb strong {
+      color: var(--stat-color);
+      font-weight: 700;
+    }
+
+    .receipts-section {
+      margin-top: 24px;
+    }
+
+    .receipts-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--stat-color);
+      margin-bottom: 14px;
+    }
+
+    .chat-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .chat-bubble {
+      background: rgba(255, 255, 255, 0.08);
+      border-left: 7px solid var(--stat-color);
+      border-radius: 0 20px 20px 0;
+      padding: 18px 24px;
+    }
+
+    .chat-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 21px;
+    }
+
+    .chat-sender {
+      font-weight: 700;
+      color: var(--stat-color);
+    }
+
+    .chat-date {
+      color: rgba(255, 255, 255, 0.56);
+      font-size: 19px;
+      font-weight: 500;
+    }
+
+    .chat-text {
+      font-size: 29px;
+      font-weight: 700;
+      font-style: italic;
+      line-height: 1.24;
+      color: #ffffff;
+    }
+
+    .footer {
+      margin-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 24px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.42);
+    }
+
+    .footer-right {
+      opacity: 0.9;
+      font-size: 22px;
+    }
+  </style>
+</head>
+<body>
+  <header class="studio-header">
+    <div class="header-top">
+      <div class="brand-block">
+        <h1>🏆 PREMIOS NUEVO RAMAL 2026</h1>
+        <p>1 año • 51.097 mensajes • Deslizá entre los 14 ganadores y bajá para ver su expediente</p>
+      </div>
+      <div class="header-actions">
+        <span id="zip-status" class="zip-status"></span>
+        <button id="btn-open-records" class="btn-ghost" type="button">📊 Récords del Año</button>
+        <button id="btn-download-zip" class="btn-zip" type="button">Descargar las 14 en ZIP</button>
+      </div>
+    </div>
+    <nav id="member-nav" class="member-nav-wrap" aria-label="Integrantes"></nav>
+  </header>
+
+  <div class="swipe-bar">
+    <button id="btn-prev" class="swipe-btn" type="button">← Anterior</button>
+    <div class="swipe-indicator">
+      <span id="slide-counter">01 / 14</span> • Deslizá ← → o usá las flechas
+    </div>
+    <button id="btn-next" class="swipe-btn" type="button">Siguiente →</button>
+  </div>
+
+  <main id="carousel" class="carousel-track"></main>
+
+  <div id="records-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>📊 Récords &amp; Menciones del Ramal 2026</h2>
+        <button id="btn-close-records" class="btn-ghost" type="button">Cerrar ✕</button>
+      </div>
+      <table class="records-table">
+        <thead>
+          <tr><th>Categoría</th><th>Ganador</th><th>Récord</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Más mensajes totales</td><td>Lucas</td><td>8.376 mensajes</td></tr>
+          <tr><td>Más días activos (de 365)</td><td>Daniel, Manu y Franco</td><td>356 días</td></tr>
+          <tr><td>Más stickers enviados</td><td>Daniel</td><td>1.854 stickers</td></tr>
+          <tr><td>Más fotos enviadas</td><td>Daniel</td><td>878 fotos</td></tr>
+          <tr><td>Más links compartidos</td><td>Daniel</td><td>301 links</td></tr>
+          <tr><td>Más audios enviados</td><td>Franco</td><td>76 audios</td></tr>
+          <tr><td>Más mensajes editados</td><td>Franco</td><td>96 ediciones</td></tr>
+          <tr><td>Más mensajes borrados</td><td>Reinaldo</td><td>50 borrados</td></tr>
+          <tr><td>Más GIFs enviados</td><td>José</td><td>34 GIFs</td></tr>
+          <tr><td>Más madrugador (05–08 AM)</td><td>Manuel</td><td>250 mensajes</td></tr>
+          <tr><td>Más insomne (00–05 AM)</td><td>Daniel</td><td>153 mensajes</td></tr>
+          <tr><td>Mensajes más largos (prom.)</td><td>Pela Miguens</td><td>55 caracteres</td></tr>
+          <tr><td>Menos risas en todo el año</td><td>Perfu</td><td>0 risas en 182 msgs</td></tr>
+        </tbody>
+      </table>
+      <div class="fun-fact" style="--d-accent:#1db954; margin-top:16px;">
+        <strong>Menciones Especiales:</strong><br/>
+        • <strong>Terna «Más Historias Entrenando»:</strong> Empate feroz entre Lucas, Manu y José.<br/>
+        • <strong>Mejor evolución de marca:</strong> De «Pretemporada 2026 y trabas» a «⚠️ NUEVO RAMAL! 🚅» (01/02/2026).<br/>
+        • <strong>Dúo inseparable:</strong> «Los mellis» Sergio y Mauri (antes de Mendoza y el Hyrox).
+      </div>
+    </div>
+  </div>
+
+  <div id="export-stage" aria-hidden="true"></div>
+
+  <script>
+    const CARDS = [
+      {
+        num: "01",
+        slug: "01_Lucas_El_Rayo",
+        name: "LUCAS",
+        aka: "EL RAYO • CAMPEÓN DEL CHAT",
+        award: 'PREMIO "PULGAR DE TITANIO" Y ENEMIGO N.º 1 DE iOS',
+        heroStat: "8.376",
+        heroLabel: "MENSAJES EN 2026 (#1 ABSOLUTO DEL GRUPO)",
+        pills: ["102x «hermano»", "40 menciones al Hyrox", "Terna Historias Entrenando"],
+        blurb:
+          "Motor indiscutido del chat, fanático de la Recopa de <strong>Lanús</strong> y eterno fiscal del Hyrox. El 13 de marzo dejó la mejor escena de jubilado con celular nuevo: se fue solo del grupo a las 09:06 y a las 09:36 Manu tuvo que volver a meterlo. Encima ayer ya se auto-postuló en la terna de más historias entrenando.",
+        receipts: [
+          {
+            sender: "Sistema • 13/03/2026",
+            date: "09:06 → 09:36",
+            text: "Lucas salió del grupo. 30 min después Manu lo volvió a agregar."
+          },
+          {
+            sender: "Lucas Pauluzak",
+            date: "13/03/2026, 09:36",
+            text: "«No entiendo iOS»"
+          }
+        ],
+        bg1: "#1DB954",
+        bg2: "#0B3D1E",
+        accent: "#FFE600",
+        accentText: "#0A0A0A",
+        cardBg: "#111211",
+        textOnBg: "#08140C",
+        statColor: "#FFE600",
+        motif: "waves"
+      },
+      {
+        num: "02",
+        slug: "02_Daniel_Danu",
+        name: "DANIEL",
+        aka: "DANU LA FOTÓGRAFA",
+        award: 'PREMIO "DICTADOR BENÉVOLO DEL BOTÓN ELIMINAR"',
+        heroStat: "1.854",
+        heroLabel: "STICKERS ENVIADOS (#1 POR ESCÁNDALO)",
+        pills: ["8 expulsiones exprés", "878 fotos (#1)", "301 links (#1)", "66x «al margen»", "153 msgs 0-5 AM"],
+        blurb:
+          "Dueño de la llave del ramal, rey de los links de <strong>Adidas Runners</strong> (casi 90) y de fijar mensajes (29 veces). Echó gente del grupo <strong>8 veces</strong> (Lucas x2, Fran x2, Pela, Ro, Rey y Mati) para volverlos a meter a los 30 segundos. Entre el laburo envidiado a base de memes y pastafrola, y las denuncias de Fran por «chupatati», manda acá.",
+        receipts: [
+          {
+            sender: "Daniel Pauluzak",
+            date: "05/02/2026, 10:55",
+            text: "«Asi se enoja en serio» (15 seg después de rajar a Lucas)"
+          },
+          {
+            sender: "Franco Pauluzak",
+            date: "10/02/2026",
+            text: "«Te envidian el laburo daniel san. Que entres tarde, que mandes memes y que te den pastafrola»"
+          }
+        ],
+        bg1: "#FF2E63",
+        bg2: "#5E0D25",
+        accent: "#00F5D4",
+        accentText: "#091817",
+        cardBg: "#111117",
+        textOnBg: "#FFFFFF",
+        statColor: "#00F5D4",
+        motif: "stripes"
+      },
+      {
+        num: "03",
+        slug: "03_Manuel_Manu",
+        name: "MANUEL",
+        aka: "MANU • PADRE FUNDADOR",
+        award: 'PREMIO "GALLO MADRUGADOR Y FALSO ZONA 2"',
+        heroStat: "250",
+        heroLabel: "MENSAJES ENTRE LAS 5 Y LAS 8 AM (#1)",
+        pills: ["Creó el grupo el 31/12", "747 risas (#1)", "1 dron en un árbol", "Fan de Pokémon"],
+        blurb:
+          "Creó el grupo el 31/12/2025 como <strong>«Pretemporada 2026 y trabas»</strong> y se levanta antes que el sol. Promete fondos tranqui en Zona 2 que terminan volando, dejó un dron enganchado en un árbol, pide stickers capturando Pokémon y llevó todo el año el expediente de la mamá de Dani.",
+        receipts: [
+          {
+            sender: "Manuel Vallenilla",
+            date: "07/08/2026, 15:04",
+            text: "«Comenzamos en z2 y terminamos en 4:15»"
+          },
+          {
+            sender: "Rosario Pauluzak",
+            date: "27/06/2026",
+            text: "«Hubo problema técnico. Quedó el dron de manu en un árbol»"
+          }
+        ],
+        bg1: "#FFB703",
+        bg2: "#C1121F",
+        accent: "#111111",
+        accentText: "#FFFFFF",
+        cardBg: "#141414",
+        textOnBg: "#111111",
+        statColor: "#FFB703",
+        motif: "sunburst"
+      },
+      {
+        num: "04",
+        slug: "04_Franco_Fran",
+        name: "FRANCO",
+        aka: "FISCAL GENERAL DEL RAMAL",
+        award: 'PREMIO "TRIBUNAL MORAL DE LA HAYA" Y REY DEL AUDIO',
+        heroStat: "76",
+        heroLabel: "AUDIOS ENVIADOS (#1 INDESEADO DEL CHAT)",
+        pills: ["17x «gravísimo»", "18x «pavadas»", "96 ediciones (#1)", "15 alfajores por compra"],
+        blurb:
+          "Dicta sentencia moral sobre todo mientras duerme hasta las 14 y sobrevive a base de <strong>alfajores y cupones</strong>. Es el que más edita mensajes (96 veces) y sus fallos ya tienen archivo propio: <strong>Las Máximas de Fran</strong>, custodiadas por el Pela para el día que se contradiga.",
+        receipts: [
+          {
+            sender: "Franco Pauluzak",
+            date: "24/06/2026, 08:36",
+            text: "«va a ceramica, es gravisimo»"
+          },
+          {
+            sender: "Manuel Vallenilla",
+            date: "13/05/2026, 12:59",
+            text: "«No mandes audios Fran»"
+          }
+        ],
+        bg1: "#7B2CBF",
+        bg2: "#240046",
+        accent: "#C7FF00",
+        accentText: "#101600",
+        cardBg: "#100B18",
+        textOnBg: "#FFFFFF",
+        statColor: "#C7FF00",
+        motif: "rings"
+      },
+      {
+        num: "05",
+        slug: "05_Matias_Mati",
+        name: "MATÍAS",
+        aka: "EL NENE DE TERREX ADIDAS",
+        award: 'PREMIO "INCUMPLIMIENTO CRÓNICO DE CONVIVENCIA"',
+        heroStat: "4.074",
+        heroLabel: "MENSAJES AL LÍMITE DE LA EXPULSIÓN",
+        pills: ["Regla con su nombre", "Fan de la Backyard", "Tequeños y Tres Leches"],
+        blurb:
+          "A los cinco minutos de crearse el grupo fijó la constitución. En julio sus stickers subidos de tono obligaron a Daniel a publicar una <strong>norma oficial con nombre y apellido</strong>. Milita la Backyard, se gana al grupo con torta tres leches y tequeños, y mantiene vivo el folklore fundacional.",
+        receipts: [
+          {
+            sender: "Matias Running",
+            date: "31/12/2025, 11:46",
+            text: "«No vale no hablar de travas»"
+          },
+          {
+            sender: "Daniel Pauluzak",
+            date: "18/07/2026, 10:50",
+            text: "«⚠️ Normas de convivencia: no adaptar los stickers de Mati a los integrantes del grupo»"
+          }
+        ],
+        bg1: "#FF5400",
+        bg2: "#590D22",
+        accent: "#FFEE32",
+        accentText: "#141100",
+        cardBg: "#141110",
+        textOnBg: "#FFFFFF",
+        statColor: "#FFEE32",
+        motif: "zigzag"
+      },
+      {
+        num: "06",
+        slug: "06_Rosario_Ro",
+        name: "ROSARIO",
+        aka: "RO • UN PIBE MÁS",
+        award: 'PREMIO "KILOMETRAJE INTERNACIONAL Y GOLPE DE 2 SEG"',
+        heroStat: "58K",
+        heroLabel: "EN PARATY + 730 RISAS (#2 DEL CHAT)",
+        pills: ["4.039 mensajes", "Carbos y helado", "Golpe de Estado: 2 seg", "Arco influencer"],
+        blurb:
+          "Corre mejor que la mitad del grupo, se bancó los <strong>58k de Paraty</strong> y da cátedra de carbos y helado. El 13 de agosto clavó el golpe de Estado más breve del año: cambió el grupo a «solo admins» a las 12:48:41 y se arrepintió a las 12:48:43 (<strong>2 segundos exactos</strong>).",
+        receipts: [
+          {
+            sender: "Jose Casana",
+            date: "28/07/2026, 15:52",
+            text: "«Total ro es un pibe más. Por los hermanos que nunca tuvo acá nos tiene»"
+          },
+          {
+            sender: "Pela Miguens",
+            date: "27/07/2026, 21:42",
+            text: "«¿Finalmente lograste tu objetivo de influencer para ligar cosas gratis?»"
+          }
+        ],
+        bg1: "#FF007F",
+        bg2: "#3A0CA3",
+        accent: "#4CC9F0",
+        accentText: "#061922",
+        cardBg: "#130C1A",
+        textOnBg: "#FFFFFF",
+        statColor: "#4CC9F0",
+        motif: "waves"
+      },
+      {
+        num: "07",
+        slug: "07_Jose_Casana",
+        name: "JOSÉ",
+        aka: "PUPU • MINISTRO DEL AFTER",
+        award: 'PREMIO "FERNET, BIRRA, MARVEL Y REY DE LOS GIFs"',
+        heroStat: "34",
+        heroLabel: "GIFS ENVIADOS (#1 ABSOLUTO DEL RAMAL)",
+        pills: ["3.312 mensajes", "40 audios (#3)", "Vendió cupo Adidas 10k", "Terna Historias"],
+        blurb:
+          "Si hay rock, birra, fernet o after, ya está anotado; si sale serie o peli de <strong>Marvel</strong>, arma salida. En el medio vendió su cupo de los 10k de Adidas, pelea la terna de más historias entrenando junto a Lucas y Manu, y nos recuerda siempre «la historia del corredor quejoso».",
+        receipts: [
+          {
+            sender: "Jose Casana",
+            date: "03/08/2026, 14:46",
+            text: "«Si es de rock y birra anotame»"
+          },
+          {
+            sender: "Jose Casana",
+            date: "02/11/2026",
+            text: "«Antes el mauri iba a la mágica y tomaba fernet. Donde quedo? Sergio hace algo»"
+          }
+        ],
+        bg1: "#00BBF9",
+        bg2: "#023E8A",
+        accent: "#FEE440",
+        accentText: "#0C1100",
+        cardBg: "#0B1320",
+        textOnBg: "#071522",
+        statColor: "#FEE440",
+        motif: "stripes"
+      },
+      {
+        num: "08",
+        slug: "08_Reinaldo_Rey",
+        name: "REINALDO",
+        aka: "CAPO REY DE LEZAMA",
+        award: 'PREMIO "HINCHADA UNIPERSONAL Y GATILLO DEL BORRADO"',
+        heroStat: "50",
+        heroLabel: "MENSAJES ELIMINADOS (#1 DEL AÑO)",
+        pills: ["9x «Pronta recuperación»", "29 menciones a Lezama", "2.623 mensajes"],
+        blurb:
+          "El corazón y enfermero oficial de Nuevo Ramal: nadie tira tantos «Vamossss» y «Genioooo» ni acompaña lesionados como él (9 veces «Pronta recuperación», contra 1 del resto). Defiende a muerte <strong>Parque Lezama</strong>, pero esos <strong>50 mensajes borrados</strong> siguen siendo el expediente X del chat.",
+        receipts: [
+          {
+            sender: "Reinaldo Pauluzak",
+            date: "08/10/2026, 12:27",
+            text: "«En lezama te hace fuerte 💪»"
+          },
+          {
+            sender: "Reinaldo Pauluzak",
+            date: "Todo el 2026 (x50)",
+            text: "«This message was deleted.» — Nadie llegó a leerlo a tiempo."
+          }
+        ],
+        bg1: "#06D6A0",
+        bg2: "#073B4C",
+        accent: "#FFD166",
+        accentText: "#161100",
+        cardBg: "#0C181C",
+        textOnBg: "#062129",
+        statColor: "#FFD166",
+        motif: "sunburst"
+      },
+      {
+        num: "09",
+        slug: "09_Sergio_Luduena",
+        name: "SERGIO",
+        aka: "SERGI • EL TESORERO OFICIAL",
+        award: 'PREMIO "PROVEEDOR MAYORISTA Y SHERIFF DE LA PASTAFROLA"',
+        heroStat: "$52K",
+        heroLabel: "DESCUENTO NEGOCIADO EN GELES ($372K → $320K)",
+        pills: ["Tipografía propia", "Sede Saavedra", "Viajes a Córdoba", "48 car. prom. (#2)"],
+        blurb:
+          "El único adulto funcional que evita el colapso logístico del grupo. Arma pedidos comunitarios de geles, negocia descuentos por volumen, divide gastos de asados, defiende la sede Saavedra y jamás perdona a un debutante en la Mítica sin cumplir la ley de la <strong>pastafrola</strong>.",
+        receipts: [
+          {
+            sender: "Sergio Ludueña",
+            date: "03/01/2026, 12:40",
+            text: "«Los qu fueron por primera vez a la mítica llevaron alguna pasta frola o algo???? 🤔🤔»"
+          },
+          {
+            sender: "Sergio Ludueña",
+            date: "04/08/2026",
+            text: "«El pedido queda en 372.000, voy a hacer una excepción porque son grupo: se los dejo en 320.000»"
+          }
+        ],
+        bg1: "#3A86FF",
+        bg2: "#1D3557",
+        accent: "#FFBE0B",
+        accentText: "#161000",
+        cardBg: "#0E1624",
+        textOnBg: "#FFFFFF",
+        statColor: "#FFBE0B",
+        motif: "rings"
+      },
+      {
+        num: "10",
+        slug: "10_Mauri_Rittiner",
+        name: "MAURI",
+        aka: "MAU • BERLÍN, MENDOZA Y HYROX",
+        award: 'PREMIO "POLLERUDO SUPREMO 2026" (FALLO INAPELABLE)',
+        heroStat: "5x",
+        heroLabel: "VIAJES A MENDOZA + 0 AUDIOS + 0 LINKS",
+        pills: ["Maratón de Berlín", "Remera de Hyrox", "Perro en la falda", "Chistes de EPO"],
+        blurb:
+          "Corrió la <strong>Maratón de Berlín</strong> y mantuvo viva la mística de la EPO, con minimalismo digital total (0 audios y 0 links en todo 2026). Pero el último trimestre lo condenó sin defensa posible: remera de Hyrox, cinco viajes a Mendoza, perro en la playa y desaparición progresiva del chat.",
+        receipts: [
+          {
+            sender: "Franco Pauluzak",
+            date: "30/12/2026, 10:56",
+            text: "«Hirox, mendoza 5 veces en el año, perro en falda en playa. Son cosas gravisimas»"
+          },
+          {
+            sender: "Manuel Vallenilla",
+            date: "30/12/2026, 11:02",
+            text: "«Sumándole su desaparición en el chat»"
+          }
+        ],
+        bg1: "#9B5DE5",
+        bg2: "#D9048E",
+        accent: "#FEE440",
+        accentText: "#141200",
+        cardBg: "#150D1E",
+        textOnBg: "#FFFFFF",
+        statColor: "#FEE440",
+        motif: "zigzag"
+      },
+      {
+        num: "11",
+        slug: "11_Fermin_Pela",
+        name: "FERMÍN",
+        aka: "PELA MIGUENS • EL SATÉLITE",
+        award: 'PREMIO "INTELIGENCIA, PRODE Y BAÚL DEL FLUENCE"',
+        heroStat: "55",
+        heroLabel: "CARACTERES POR MENSAJE (#1 MÁS LARGO)",
+        pills: ["0 audios en el año", "21x «al margen»", "Archiva Máximas de Fran", "Casamiento en abril"],
+        blurb:
+          "No manda audios (0), pero escribe los párrafos más largos del grupo. Maneja el <strong>Prode</strong>, presta el baúl del Fluence como guardarropas oficial en Puerto Madero, le disputa el «al margen» a Daniel y se casó en abril ignorando el aviso de Franco (<strong>«estas a tiempo Pela, no vayas»</strong>).",
+        receipts: [
+          {
+            sender: "Manuel Vallenilla",
+            date: "19/06/2026, 14:27",
+            text: "«Loco no se puede ni salir del país te agarra el pela con sus cámaras satelitales»"
+          },
+          {
+            sender: "Pela Miguens",
+            date: "24/06/2026, 09:18",
+            text: "«Che, puse al margen, más respeto»"
+          }
+        ],
+        bg1: "#00F5D4",
+        bg2: "#0B3954",
+        accent: "#FF3366",
+        accentText: "#FFFFFF",
+        cardBg: "#091821",
+        textOnBg: "#071D24",
+        statColor: "#00F5D4",
+        motif: "waves"
+      },
+      {
+        num: "12",
+        slug: "12_Andres_Aguirre",
+        name: "ANDRÉS",
+        aka: "ANDY • EL DE UNA VEZ POR MES",
+        award: 'PREMIO "SEÑOR DE DEHEZA Y PADRE AUSENTE DE NICO"',
+        heroStat: "20x",
+        heroLabel: "MENCIONES A DEHEZA (#1 ABSOLUTO)",
+        pills: ["Patente «jqjqjq»", "26% tasa de risa", "1.494 mensajes"],
+        blurb:
+          "Rebautizado por Franco como <strong>«el que viene una vez por mes»</strong>, pero siempre listo para sumar desnivel en Deheza. El trofeo se lo gana por la novela paternal del año con <strong>Nico</strong>: primero admitió tenerlo abandonado, al mes siguiente lo negó («Yo no tengo ningún Nico») y Dani tuvo que intervenir.",
+        receipts: [
+          {
+            sender: "Andres Aguirre",
+            date: "20/05/2026, 10:42",
+            text: "«Que pasó con Nico? Es más bueno. Sé que lo tengo abandonado jajaja que se haga hombre»"
+          },
+          {
+            sender: "Daniel Pauluzak",
+            date: "04/09/2026, 15:57",
+            text: "«@Andres Aguirre ya te preguntó Nico que toca mañana? hacete cargo de la criatura»"
+          }
+        ],
+        bg1: "#8AC926",
+        bg2: "#1982C4",
+        accent: "#FFCA3A",
+        accentText: "#161100",
+        cardBg: "#0E1A14",
+        textOnBg: "#0A170E",
+        statColor: "#FFCA3A",
+        motif: "stripes"
+      },
+      {
+        num: "13",
+        slug: "13_Osky_Cabrera",
+        name: "OSKY",
+        aka: "OSCAR CABRERA • EL ENIGMA",
+        award: 'PREMIO "CABELLERA CAMBIANTE Y ACTIVO SOCIAL 2027"',
+        heroStat: "605",
+        heroLabel: "MENSAJES CORTOS Y AL PIE (26 CAR. PROM.)",
+        pills: ["Sumado el 12/02", "Misterio capilar", "Cara seria en fotos", "Empanadas y cumples"],
+        blurb:
+          "Se sumó en febrero, habla poco y al pie, y en diez meses instaló tres misterios sin resolver: la evolución de su <strong>pelo</strong>, su sonrisa esquiva («Osky tirame una sonrisa») y sus pedidos de empanadas. Además es el activo estratégico que todo el grupo quiere activar en 2027.",
+        receipts: [
+          {
+            sender: "Pela Miguens",
+            date: "09/04/2026, 12:27",
+            text: "«Si no es Osky, su pelo se está multiplicando»"
+          },
+          {
+            sender: "Matias Running",
+            date: "14/11/2026, 19:25",
+            text: "«Hay que organizar una fiesta y que Osky traiga las amigas jajaja»"
+          }
+        ],
+        bg1: "#FB5607",
+        bg2: "#8338EC",
+        accent: "#FFBE0B",
+        accentText: "#171000",
+        cardBg: "#160F1E",
+        textOnBg: "#FFFFFF",
+        statColor: "#FFBE0B",
+        motif: "sunburst"
+      },
+      {
+        num: "14",
+        slug: "14_Perfu_Maxi",
+        name: "PERFU",
+        aka: "PERFUMITO • DEMONIO DE LEZAMA",
+        award: 'PREMIO "EL FRANCOTIRADOR ESTOICO DEL CHAT"',
+        heroStat: "0",
+        heroLabel: "RISAS («JAJA») EN TODO EL AÑO 2026",
+        pills: ["182 mensajes totales", "0 audios • 0 borrados", "0 GIFs", "Amigo de los fisuras"],
+        blurb:
+          "Máxima eficiencia verbal del ramal: en 365 días mandó <strong>182 mensajes y cero risas</strong>. No gasta caracteres al pedo: aparece para avisar que entrena en Lezama con cuchillo, llevar Jäger a un casamiento, sumarse a los geles de Sergio o liquidar un debate entero en una sola línea.",
+        receipts: [
+          {
+            sender: "Perfu Pauluzak",
+            date: "28/08/2026, 10:03",
+            text: "«Que deje de boludear con el hyrox y corra»"
+          },
+          {
+            sender: "Perfu Pauluzak",
+            date: "10/08 y 08/10/2026",
+            text: "«Ya soy amigo de los fisuras»  /  «@Reinaldo hoy lezama. Trae cuchillo»"
+          }
+        ],
+        bg1: "#E63946",
+        bg2: "#1D1E2C",
+        accent: "#F1FAEE",
+        accentText: "#111216",
+        cardBg: "#0F1016",
+        textOnBg: "#FFFFFF",
+        statColor: "#FF6B78",
+        motif: "rings"
+      }
+    ];
+
+    const DOSSIER = {"01_Lucas_El_Rayo": {"rank": 1, "total": 8376, "sharePct": 16.4, "daysActive": 355, "text": 6809, "sticker": 937, "image": 427, "audio": 56, "video": 108, "gif": 13, "links": 29, "edited": 17, "deleted": 26, "laugh": 193, "avgChars": 33, "night": 78, "early": 140, "weekendPct": 18, "peakHour": "15:00–16:00", "peakMonth": "Jun (1175)", "months": [767, 373, 717, 631, 689, 1175, 1137, 1018, 568, 420, 402, 447], "topMentions": [["Daniel", 191], ["Manu", 144], ["Franco", 113], ["Pela", 94]], "topWords": [["hermano", 102], ["lptm", 23], ["asique", 17], ["nose", 25], ["pra", 13], ["denuevo", 10]]}, "02_Daniel_Danu": {"rank": 2, "total": 7802, "sharePct": 15.3, "daysActive": 356, "text": 4961, "sticker": 1854, "image": 878, "audio": 18, "video": 28, "gif": 17, "links": 301, "edited": 73, "deleted": 46, "laugh": 447, "avgChars": 40, "night": 153, "early": 85, "weekendPct": 20, "peakHour": "10:00–11:00", "peakMonth": "Jul (1127)", "months": [695, 356, 346, 395, 556, 1080, 1127, 1089, 784, 325, 542, 488], "topMentions": [["Manu", 128], ["Pela", 95], ["Lucas", 72], ["Mati", 67]], "topWords": [["runtastic", 261], ["event", 96], ["events", 94], ["adidasrunners", 87], ["source", 94], ["ffcb", 40]]}, "03_Manuel_Manu": {"rank": 3, "total": 6552, "sharePct": 12.8, "daysActive": 356, "text": 5423, "sticker": 508, "image": 501, "audio": 24, "video": 68, "gif": 4, "links": 31, "edited": 20, "deleted": 24, "laugh": 747, "avgChars": 29, "night": 35, "early": 250, "weekendPct": 24, "peakHour": "12:00–13:00", "peakMonth": "Jun (965)", "months": [594, 267, 371, 511, 536, 965, 688, 817, 453, 371, 387, 562], "topMentions": [["Daniel", 193], ["Mati", 96], ["Reinaldo", 82], ["Sergio", 72]], "topWords": [["puedes", 32], ["mamá", 40], ["quieres", 21], ["sergi", 15], ["chao", 10], ["quién", 46]]}, "04_Franco_Fran": {"rank": 4, "total": 6427, "sharePct": 12.6, "daysActive": 356, "text": 5600, "sticker": 505, "image": 220, "audio": 76, "video": 9, "gif": 1, "links": 61, "edited": 96, "deleted": 16, "laugh": 241, "avgChars": 32, "night": 53, "early": 116, "weekendPct": 16, "peakHour": "12:00–13:00", "peakMonth": "Jun (992)", "months": [469, 344, 450, 378, 474, 992, 910, 808, 347, 308, 462, 473], "topMentions": [["Daniel", 195], ["Manu", 96], ["Mati", 73], ["Pela", 64]], "topWords": [["desp", 35], ["gravisimo", 17], ["pavadas", 16], ["pajero", 15], ["mama", 17], ["estan", 41]]}, "05_Matias_Mati": {"rank": 5, "total": 4074, "sharePct": 8.0, "daysActive": 294, "text": 3139, "sticker": 687, "image": 186, "audio": 15, "video": 19, "gif": 0, "links": 14, "edited": 57, "deleted": 28, "laugh": 352, "avgChars": 32, "night": 41, "early": 70, "weekendPct": 25, "peakHour": "12:00–13:00", "peakMonth": "Ago (852)", "months": [110, 104, 90, 90, 159, 587, 552, 852, 565, 232, 472, 258], "topMentions": [["Manu", 23], ["Lucas", 22], ["Daniel", 18], ["Reinaldo", 17]], "topWords": [["tequeño", 11], ["merca", 15], ["travas", 12], ["tenés", 25], ["pija", 28], ["uhhhhh", 7]]}, "06_Rosario_Ro": {"rank": 6, "total": 4039, "sharePct": 7.9, "daysActive": 340, "text": 3217, "sticker": 343, "image": 389, "audio": 4, "video": 82, "gif": 0, "links": 18, "edited": 34, "deleted": 4, "laugh": 730, "avgChars": 26, "night": 77, "early": 151, "weekendPct": 26, "peakHour": "10:00–11:00", "peakMonth": "Jun (564)", "months": [461, 178, 164, 285, 304, 564, 362, 457, 326, 255, 428, 252], "topMentions": [["Daniel", 50], ["Manu", 38], ["Reinaldo", 32], ["Mati", 24]], "topWords": [["chicoooos", 6], ["lpm", 40], ["bldo", 11], ["carbos", 11], ["sólo", 8], ["jajja", 8]]}, "07_Jose_Casana": {"rank": 7, "total": 3312, "sharePct": 6.5, "daysActive": 304, "text": 2639, "sticker": 400, "image": 144, "audio": 40, "video": 47, "gif": 34, "links": 17, "edited": 31, "deleted": 8, "laugh": 235, "avgChars": 39, "night": 49, "early": 51, "weekendPct": 18, "peakHour": "12:00–13:00", "peakMonth": "Ene (656)", "months": [656, 232, 168, 245, 223, 220, 209, 253, 312, 115, 256, 404], "topMentions": [["Daniel", 83], ["Reinaldo", 46], ["Manu", 44], ["Pela", 41]], "topWords": [["milf", 5], ["daleee", 9], ["años", 35], ["redondos", 4], ["ogt", 4], ["abono", 4]]}, "08_Reinaldo_Rey": {"rank": 8, "total": 2623, "sharePct": 5.1, "daysActive": 300, "text": 2315, "sticker": 37, "image": 195, "audio": 20, "video": 5, "gif": 1, "links": 18, "edited": 47, "deleted": 50, "laugh": 330, "avgChars": 31, "night": 25, "early": 141, "weekendPct": 24, "peakHour": "11:00–12:00", "peakMonth": "Ago (406)", "months": [209, 105, 158, 128, 30, 326, 250, 406, 326, 186, 221, 278], "topMentions": [["Lucas", 45], ["Daniel", 37], ["Manu", 33], ["Franco", 28]], "topWords": [["vamossss", 38], ["tranquil", 11], ["capas", 10], ["manuuuuu", 12], ["buen", 143], ["terrible", 46]]}, "09_Sergio_Luduena": {"rank": 9, "total": 1980, "sharePct": 3.9, "daysActive": 327, "text": 1664, "sticker": 64, "image": 234, "audio": 1, "video": 14, "gif": 0, "links": 26, "edited": 20, "deleted": 3, "laugh": 113, "avgChars": 48, "night": 40, "early": 107, "weekendPct": 26, "peakHour": "10:00–11:00", "peakMonth": "Ago (263)", "months": [125, 67, 88, 197, 157, 202, 241, 263, 226, 124, 185, 105], "topMentions": [["Daniel", 35], ["Ro", 31], ["Manu", 30], ["Mati", 28]], "topWords": [["dsp", 27], ["unids", 10], ["día", 112], ["luduena", 8], ["iso", 7], ["buen", 136]]}, "10_Mauri_Rittiner": {"rank": 10, "total": 1909, "sharePct": 3.7, "daysActive": 281, "text": 1637, "sticker": 199, "image": 65, "audio": 0, "video": 6, "gif": 1, "links": 0, "edited": 7, "deleted": 1, "laugh": 236, "avgChars": 37, "night": 5, "early": 40, "weekendPct": 20, "peakHour": "12:00–13:00", "peakMonth": "Jun (304)", "months": [117, 40, 149, 179, 102, 304, 199, 291, 219, 48, 151, 108], "topMentions": [["Manu", 53], ["Daniel", 40], ["Lucas", 32], ["Franco", 32]], "topWords": [["lpmd", 14], ["seee", 16], ["buenassss", 9], ["papaaaaa", 6], ["nomas", 15], ["ehhh", 11]]}, "11_Fermin_Pela": {"rank": 11, "total": 1651, "sharePct": 3.2, "daysActive": 315, "text": 1129, "sticker": 192, "image": 277, "audio": 0, "video": 18, "gif": 2, "links": 45, "edited": 21, "deleted": 33, "laugh": 31, "avgChars": 55, "night": 72, "early": 50, "weekendPct": 27, "peakHour": "10:00–11:00", "peakMonth": "Jul (242)", "months": [170, 85, 125, 105, 89, 196, 242, 235, 113, 90, 102, 94], "topMentions": [["Daniel", 49], ["Franco", 38], ["Sergio", 28], ["Lucas", 27]], "topWords": [["sabés", 7], ["maximas", 5], ["mandá", 4], ["quizas", 7], ["fermín", 11], ["alguno", 19]]}, "12_Andres_Aguirre": {"rank": 12, "total": 1494, "sharePct": 2.9, "daysActive": 279, "text": 1219, "sticker": 190, "image": 75, "audio": 5, "video": 1, "gif": 0, "links": 13, "edited": 7, "deleted": 4, "laugh": 323, "avgChars": 36, "night": 9, "early": 84, "weekendPct": 24, "peakHour": "16:00–17:00", "peakMonth": "Jun (313)", "months": [114, 98, 93, 106, 161, 313, 212, 94, 64, 64, 66, 97], "topMentions": [["Manu", 16], ["Lucas", 16], ["Mati", 13], ["Pela", 10]], "topWords": [["deheza", 20], ["hola", 23], ["okis", 4], ["chicos", 20], ["mla", 8], ["entrena", 16]]}, "13_Osky_Cabrera": {"rank": 13, "total": 605, "sharePct": 1.2, "daysActive": 155, "text": 496, "sticker": 9, "image": 86, "audio": 3, "video": 4, "gif": 0, "links": 2, "edited": 5, "deleted": 7, "laugh": 41, "avgChars": 27, "night": 8, "early": 40, "weekendPct": 33, "peakHour": "20:00–21:00", "peakMonth": "Jul (150)", "months": [0, 4, 27, 34, 86, 95, 150, 70, 45, 24, 38, 32], "topMentions": [["Manu", 9], ["Perfu", 7], ["Lucas", 7], ["Sergio", 7]], "topWords": [["sii", 9], ["siii", 7], ["tmb", 15], ["cuadras", 4], ["nose", 5], ["cortada", 6]]}, "14_Perfu_Maxi": {"rank": 14, "total": 182, "sharePct": 0.4, "daysActive": 86, "text": 138, "sticker": 26, "image": 15, "audio": 0, "video": 3, "gif": 0, "links": 3, "edited": 2, "deleted": 0, "laugh": 0, "avgChars": 39, "night": 1, "early": 11, "weekendPct": 33, "peakHour": "10:00–11:00", "peakMonth": "Dic (29)", "months": [19, 4, 5, 9, 6, 12, 16, 21, 19, 18, 23, 29], "topMentions": [["Sergio", 11], ["Lucas", 10], ["Manu", 7], ["Reinaldo", 7]], "topWords": [["sumame", 2], ["direc", 2], ["lezama", 8], ["jagger", 2], ["fisuras", 2], ["quesos", 2]]}};
+    const EXTRA = {"01_Lucas_El_Rayo": {"curatedWords": [["hermano", 102], ["terrible", 70], ["hdp", 46], ["hyrox", 40], ["bro", 25], ["lanús", 20]], "extraQuotes": [{"sender": "Lucas Pauluzak", "date": "07/03/2026", "text": "«Salió campeón de la recopa lanus. Sigo de festejo»"}, {"sender": "Lucas Pauluzak", "date": "11/08/2026", "text": "«Qué es eso de “voy a la media a buscar ritmo maraton”»"}, {"sender": "Lucas Pauluzak", "date": "30/12/2026", "text": "«Quiero saber si estoy en la terna de más historias subidas entrenando junto con José y con Manu»"}], "funFact": "Estuvo activo 355 de los 365 días del año y se fue solo del grupo el 13/03 por pelearse con iOS."}, "02_Daniel_Danu": {"curatedWords": [["al margen", 66], ["adidasrunners", 87], ["zapas", 52], ["jaja/😂", 447], ["pastafrola", 14], ["hyrox", 10]], "extraQuotes": [{"sender": "Daniel Pauluzak", "date": "01/02/2026", "text": "«Listo. Terminó la pretemporada!» (y renombró el grupo a ⚠️ NUEVO RAMAL! 🚅)"}, {"sender": "Daniel Pauluzak", "date": "25/06/2026", "text": "«Uh loco avisen más temprano! Ya salí de casa con zapas de placa»"}, {"sender": "Franco Pauluzak", "date": "23/09/2026", "text": "«dani es un chupatati, sabia que el chabon lo seguía entonces lo mencionó»"}], "funFact": "Récord absoluto en 5 categorías a la vez: stickers (1.854), fotos (878), links (301), pines (29) y expulsiones exprés (8)."}, "03_Manuel_Manu": {"curatedWords": [["mamá", 40], ["puedes", 32], ["pastafrola", 22], ["quieres", 21], ["sergi", 15], ["pokémon", 6]], "extraQuotes": [{"sender": "Manuel Vallenilla", "date": "31/12/2025", "text": "«Hola buenas cree este grupo para agregar a Mauri, Sergi y perfu»"}, {"sender": "Manuel Vallenilla", "date": "25/04/2026", "text": "«A la mamá de Dani si alguna vez la trate mal que me disculpe»"}, {"sender": "Manuel Vallenilla", "date": "13/11/2026", "text": "«Me puedes hacer uno capturando a un Pokémon»"}], "funFact": "Es el #1 madrugador (250 mensajes de 5 a 8 AM) y el #1 risueño del año (747 risas)."}, "04_Franco_Fran": {"curatedWords": [["pavadas", 18], ["gravísimo", 17], ["pajero", 15], ["fotógrafa", 10], ["pelusa", 8], ["android", 8]], "extraQuotes": [{"sender": "Franco Pauluzak", "date": "10/03/2026", "text": "«como me gusta decir pavadas»"}, {"sender": "Pela Miguens", "date": "14/07/2026", "text": "«Unas cerveza, una mayonesa, un dulce de leche y 15 alfajores. Qué suerte que corrés Fran sino te morís de un paro cardíaco»"}, {"sender": "Pela Miguens", "date": "12/09/2026", "text": "«Nunca dije que las Maximas de Fran sean correctas. Es más, las guardo para tener archivo cuando él mismo se contradiga»"}], "funFact": "Empata el récord de presencia anual (356 días activos) mientras lidera en audios (76) y ediciones (96)."}, "05_Matias_Mati": {"curatedWords": [["backyard", 16], ["travas", 12], ["tequeño", 11], ["gambas", 8], ["rayito", 6], ["nutremax", 5]], "extraQuotes": [{"sender": "Matias Running", "date": "18/09/2026", "text": "«Gatorade es para rookies, hay que tomar Nutremax»"}, {"sender": "Matias Running", "date": "15/10/2026", "text": "«Prepárense para la backyard eh que vuelvo oxigenado»"}, {"sender": "Andres Aguirre", "date": "22/05/2026", "text": "«Yo voy por las 3 leches de Mati 😋😋😋😋»"}], "funFact": "Explotó en agosto con 852 mensajes en un solo mes y forzó una norma de convivencia oficial con su nombre."}, "06_Rosario_Ro": {"curatedWords": [["lpm", 40], ["hyrox", 16], ["helado", 15], ["carbos", 11], ["gazebo", 7], ["paraty", 6]], "extraQuotes": [{"sender": "Rosario Pauluzak", "date": "16/09/2026", "text": "«Reemplazo las kcal de la prote por los kcal de los carbos»"}, {"sender": "Rosario Pauluzak", "date": "24/10/2026", "text": "«Tuvimos que unirnos a la moda en el gym, ahora vamos a organizar hyrox. Te voy a invitar asi venis a lucirte»"}, {"sender": "Lucas Pauluzak", "date": "27/01/2026", "text": "«bien ro!! vi tu entreno en strava, al fin te estas dejando de hacer la misteriosa, muy bien, solida a 4.29 el km»"}], "funFact": "Segunda más risueña del año (730 risas), 58k en Paraty y récord del golpe de Estado de 2 segundos (13/08)."}, "07_Jose_Casana": {"curatedWords": [["fernet", 13], ["birra", 13], ["pupu", 11], ["marvel", 6], ["cusco", 6], ["milf", 5]], "extraQuotes": [{"sender": "Jose Casana", "date": "13/05/2026", "text": "«Miren daredevil. La mejor serie de marvel por escandalo»"}, {"sender": "Jose Casana", "date": "30/01/2026", "text": "«Siempre lo mismo y siempre se repite el tema jaja la historia del corredor quejoso»"}, {"sender": "Manuel Vallenilla", "date": "23/11/2026", "text": "«José porque vendiste tu cupo de Adidas»"}], "funFact": "Arrancó el año a fondo en enero (656 mensajes, su mes pico) y terminó como campeón indiscutido de los GIFs (34)."}, "08_Reinaldo_Rey": {"curatedWords": [["vamossss", 38], ["lezama", 29], ["recuperación", 17], ["tranquil", 11], ["capas", 10], ["afalto", 8]], "extraQuotes": [{"sender": "Reinaldo Pauluzak", "date": "27/03/2026", "text": "«Che no se peleeeennn es viernes.» (justo antes de que Daniel lo rajara por 20 segundos)"}, {"sender": "Reinaldo Pauluzak", "date": "25/08/2026", "text": "«Osky vamos 💪 pronta recuperación tranquil que ya lo hecho ya esta .»"}, {"sender": "Perfu Pauluzak", "date": "03/12/2026", "text": "«Capo rey de lezama»"}], "funFact": "9 veces «Pronta recuperación», 29 menciones a Lezama y 50 mensajes eliminados antes de que el grupo los lea."}, "09_Sergio_Luduena": {"curatedWords": [["dsp", 27], ["saavedra", 16], ["córdoba", 14], ["pedido", 13], ["frola", 10], ["carbón", 7]], "extraQuotes": [{"sender": "Sergio Ludueña", "date": "29/07/2026", "text": "«Refloto un tema que quedó y estaría necesitando: Tema Geles EI. Quienes están interesados para ver qué descuento nos hace»"}, {"sender": "Sergio Ludueña", "date": "08/09/2026", "text": "«Rey no te pongas mal por dejarlo en las pasadas. Hay otros que lo abandonaron y nos lo dejaron en custodia hace rato 🙄»"}, {"sender": "Manuel Vallenilla", "date": "18/09/2026", "text": "«Qué onda los mellis Mauri y Sergio??»"}], "funFact": "Estuvo presente 327 días del año, bajó el pedido grupal de geles en $52.000 y es el guardián de la pastafrola."}, "10_Mauri_Rittiner": {"curatedWords": [["sarmiento", 21], ["seee", 16], ["lpmd", 14], ["epo", 11], ["buenassss", 9], ["papaaaaa", 6]], "extraQuotes": [{"sender": "Mauri Rittiner", "date": "19/06/2026", "text": "«corro maratón de Berlín 27/9 así q hago todo el plan de maratón bs as q es 1 semana antes»"}, {"sender": "Mauri Rittiner", "date": "25/05/2026", "text": "«Ta duro conseguir epo 😂»"}, {"sender": "Daniel Pauluzak", "date": "30/12/2026", "text": "«Ojo que Mauri ya tiene la remera de Hyrox. Así se empieza»"}], "funFact": "Cero audios y cero links en todo 2026, pero en octubre cayó a 48 mensajes y Franco le cerró el expediente."}, "11_Fermin_Pela": {"curatedWords": [["al margen", 21], ["auto", 18], ["prode", 9], ["coros", 6], ["máximas", 5], ["stickers", 8]], "extraQuotes": [{"sender": "Pela Miguens", "date": "28/04/2026", "text": "«Al margen, si alguno anda por Tribunales, más que invitado a pasar 🫶🫂. Civil es en Uruguay 753 a las 16»"}, {"sender": "Franco Pauluzak", "date": "28/04/2026", "text": "«estas a tiempo Pela, no vayas»"}, {"sender": "Pela Miguens", "date": "25/08/2026", "text": "«Al margen, voto Puerto Madero, calle. Es más fácil para que dejemos las botellas al lado del auto»"}], "funFact": "Promedio más largo del grupo (55 caracteres por texto), 0 audios en 365 días y dueño del guardarropas oficial: el baúl del Fluence."}, "12_Andres_Aguirre": {"curatedWords": [["deheza", 20], ["nico", 23], ["planes", 10], ["mla", 8], ["jqjqjq", 5], ["refugios", 5]], "extraQuotes": [{"sender": "Andres Aguirre", "date": "16/06/2026", "text": "«Yo no tengo ningún Nico»"}, {"sender": "Andres Aguirre", "date": "24/06/2026", "text": "«Es mi Nico el que pregunta»"}, {"sender": "Franco Pauluzak", "date": "18/05/2026", "text": "«Andres el que viene una vez por mes»"}], "funFact": "Más de 1 de cada 4 mensajes suyos incluye risa (26%), y lidera el ranking de desnivel en Deheza con 20 menciones."}, "13_Osky_Cabrera": {"curatedWords": [["sii / siii", 16], ["tmb", 15], ["cumple", 11], ["queso", 7], ["cortada", 6], ["cuchillo", 6]], "extraQuotes": [{"sender": "Mauri Rittiner", "date": "02/07/2026", "text": "«Jajajjajaja que le pasó a Osky en el pelo ?»"}, {"sender": "Rosario Pauluzak", "date": "18/07/2026", "text": "«Osky tirame una sonrisa»"}, {"sender": "Sergio Ludueña", "date": "13/09/2026", "text": "«Osky con su color de pelo natural 😁😁»"}], "funFact": "Se sumó el 12 de febrero, su hora pico es a la noche (20–21h) y tuvo su explosión en julio con 150 mensajes."}, "14_Perfu_Maxi": {"curatedWords": [["lezama", 8], ["cuchillo", 5], ["queso", 5], ["fisuras", 2], ["jagger", 2], ["sumame", 2]], "extraQuotes": [{"sender": "Perfu Pauluzak", "date": "30/01/2026", "text": "«Me dicen Perfumito, colegio westminster»"}, {"sender": "Perfu Pauluzak", "date": "30/01/2026", "text": "«Yas no va, viene al casamiento conmigo, le doy jagger»"}, {"sender": "Perfu Pauluzak", "date": "05/09/2026", "text": "«Gracias chicos! Mañana el demonio de lezama suelto en tandil con todo 🙌»"}], "funFact": "Único integrante con CERO risas («jaja») en todo 2026, pero cerró diciembre en su pico histórico: 29 mensajes."}};
+    const MONTHS = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+
+    function buildMotifSvg(motif, accent) {
+      if (motif === "waves") {
+        return `
+          <svg class="bg-art" viewBox="0 0 1080 1920" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M-100,250 C250,110 550,410 1180,190 L1180,370 C600,550 220,250 -100,410 Z" fill="${accent}" opacity="0.22"/>
+            <path d="M-100,1530 C300,1370 700,1690 1180,1460 L1180,1670 C720,1860 280,1550 -100,1710 Z" fill="${accent}" opacity="0.24"/>
+            <circle cx="960" cy="170" r="240" fill="${accent}" opacity="0.14"/>
+            <circle cx="110" cy="1770" r="210" fill="#FFFFFF" opacity="0.08"/>
+          </svg>`;
+      }
+      if (motif === "stripes") {
+        return `
+          <svg class="bg-art" viewBox="0 0 1080 1920" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <g transform="rotate(-18 540 960)" opacity="0.17">
+              <rect x="-300" y="90" width="1700" height="76" fill="${accent}"/>
+              <rect x="-300" y="230" width="1700" height="34" fill="#FFFFFF"/>
+              <rect x="-300" y="1490" width="1700" height="90" fill="${accent}"/>
+              <rect x="-300" y="1630" width="1700" height="40" fill="#FFFFFF"/>
+            </g>
+          </svg>`;
+      }
+      if (motif === "sunburst") {
+        return `
+          <svg class="bg-art" viewBox="0 0 1080 1920" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="980" cy="160" r="420" fill="none" stroke="${accent}" stroke-width="28" opacity="0.18"/>
+            <circle cx="980" cy="160" r="290" fill="none" stroke="#FFFFFF" stroke-width="16" opacity="0.15"/>
+            <circle cx="980" cy="160" r="160" fill="${accent}" opacity="0.16"/>
+            <circle cx="90" cy="1780" r="320" fill="none" stroke="#FFFFFF" stroke-width="24" opacity="0.12"/>
+          </svg>`;
+      }
+      if (motif === "rings") {
+        return `
+          <svg class="bg-art" viewBox="0 0 1080 1920" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="140" cy="210" r="310" fill="none" stroke="${accent}" stroke-width="22" opacity="0.20"/>
+            <circle cx="140" cy="210" r="210" fill="none" stroke="${accent}" stroke-width="10" opacity="0.24"/>
+            <circle cx="980" cy="1680" r="380" fill="none" stroke="${accent}" stroke-width="26" opacity="0.20"/>
+            <circle cx="980" cy="1680" r="250" fill="none" stroke="#FFFFFF" stroke-width="12" opacity="0.14"/>
+          </svg>`;
+      }
+      return `
+        <svg class="bg-art" viewBox="0 0 1080 1920" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <polyline points="-40,340 160,180 360,340 560,180 760,340 960,180 1160,340" fill="none" stroke="${accent}" stroke-width="34" opacity="0.22"/>
+          <polyline points="-40,1640 160,1480 360,1640 560,1480 760,1640 960,1480 1160,1640" fill="none" stroke="${accent}" stroke-width="34" opacity="0.22"/>
+        </svg>`;
+    }
+
+    function createCardHTML(c) {
+      const pillsHtml = c.pills.map((p) => `<span class="pill">${p}</span>`).join("");
+      const receiptsHtml = c.receipts
+        .map(
+          (r) => `
+          <div class="chat-bubble">
+            <div class="chat-meta">
+              <span class="chat-sender">${r.sender}</span>
+              <span class="chat-date">${r.date}</span>
+            </div>
+            <div class="chat-text">${r.text}</div>
+          </div>`
+        )
+        .join("");
+
+      return `
+        <div
+          class="wrapped-card"
+          id="card-${c.slug}"
+          data-slug="${c.slug}"
+          data-name="${c.name}"
+          style="
+            --bg1: ${c.bg1};
+            --bg2: ${c.bg2};
+            --accent: ${c.accent};
+            --accent-text: ${c.accentText};
+            --card-bg: ${c.cardBg};
+            --text-on-bg: ${c.textOnBg};
+            --stat-color: ${c.statColor};
+          "
+        >
+          ${buildMotifSvg(c.motif, c.accent)}
+          <div class="card-inner">
+            <div>
+              <div class="top-bar">
+                <div class="brand-pill">NUEVO RAMAL WRAPPED</div>
+                <div class="num-badge">#${c.num} / 14</div>
+              </div>
+              <div class="hero-header">
+                <div class="aka">${c.aka}</div>
+                <div class="name">${c.name}</div>
+              </div>
+              <div class="award-ribbon">${c.award}</div>
+            </div>
+
+            <div class="main-card">
+              <div>
+                <div class="stat-block">
+                  <div class="hero-stat">${c.heroStat}</div>
+                  <div class="hero-label">${c.heroLabel}</div>
+                  <div class="pills">${pillsHtml}</div>
+                </div>
+                <div class="blurb">${c.blurb}</div>
+              </div>
+
+              <div class="receipts-section">
+                <div class="receipts-title">MOMENTOS CÉLEBRES</div>
+                <div class="chat-stack">${receiptsHtml}</div>
+              </div>
+            </div>
+
+            <div class="footer">
+              <div>PREMIOS NUEVO RAMAL 2026</div>
+              <div class="footer-right">31/12/2025 — 31/12/2026</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function createDossierHTML(c) {
+      const d = DOSSIER[c.slug];
+      const ex = EXTRA[c.slug];
+      const maxM = Math.max(...d.months, 1);
+
+      const barsHtml = d.months
+        .map((val, idx) => {
+          const pct = Math.max(4, Math.round((val / maxM) * 100));
+          const isPeak = val === maxM && val > 0;
+          return `
+            <div class="m-col">
+              <div class="m-val">${val || ""}</div>
+              <div class="m-bar-wrap">
+                <div class="m-bar ${isPeak ? "peak" : ""}" style="height:${pct}%"></div>
+              </div>
+              <div class="m-lbl">${MONTHS[idx]}</div>
+            </div>`;
+        })
+        .join("");
+
+      const wordsHtml = ex.curatedWords
+        .map(([w, cnt]) => `<span class="word-tag">${w}<span>×${cnt}</span></span>`)
+        .join("");
+
+      const maxMent = d.topMentions.length ? d.topMentions[0][1] : 1;
+      const mentionsHtml = d.topMentions
+        .map(([who, cnt]) => {
+          const wPct = Math.max(10, Math.round((cnt / maxMent) * 100));
+          return `
+            <div class="mention-row">
+              <div class="mention-top"><span>${who}</span><span>${cnt} veces</span></div>
+              <div class="mention-bar-bg"><div class="mention-bar-fill" style="width:${wPct}%"></div></div>
+            </div>`;
+        })
+        .join("");
+
+      const extraQuotesHtml = ex.extraQuotes
+        .map(
+          (q) => `
+          <div class="eq-item">
+            <div class="eq-head"><strong>${q.sender}</strong><span>${q.date}</span></div>
+            <div class="eq-text">${q.text}</div>
+          </div>`
+        )
+        .join("");
+
+      return `
+        <div class="dossier" style="--d-accent: ${c.statColor};">
+          <div class="dossier-banner">
+            <h2>Expediente Completo • ${c.name}</h2>
+            <span>Puesto #${d.rank} de 14 en actividad</span>
+          </div>
+
+          <div class="fun-fact">${ex.funFact}</div>
+
+          <div class="kpi-grid">
+            <div class="kpi-box"><div class="kpi-val">${d.total.toLocaleString("es-AR")}</div><div class="kpi-lbl">Mensajes (${d.sharePct}%)</div></div>
+            <div class="kpi-box"><div class="kpi-val">${d.daysActive}</div><div class="kpi-lbl">Días activos / 365</div></div>
+            <div class="kpi-box"><div class="kpi-val">${d.peakHour.split("–")[0]}</div><div class="kpi-lbl">Hora pico (${d.peakHour})</div></div>
+            <div class="kpi-box"><div class="kpi-val">${d.avgChars}</div><div class="kpi-lbl">Caracteres prom.</div></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">
+              <span>Actividad Mes a Mes (2026)</span>
+              <strong>Mes pico: ${d.peakMonth}</strong>
+            </div>
+            <div class="month-chart">${barsHtml}</div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title"><span>Radiografía del Chat</span><strong>${d.weekendPct}% en fines de semana</strong></div>
+            <div class="mini-stats-grid">
+              <div class="mini-stat"><span class="v">${d.text.toLocaleString("es-AR")}</span><span class="k">Textos</span></div>
+              <div class="mini-stat"><span class="v">${d.sticker.toLocaleString("es-AR")}</span><span class="k">Stickers</span></div>
+              <div class="mini-stat"><span class="v">${d.image}</span><span class="k">Fotos</span></div>
+              <div class="mini-stat"><span class="v">${d.audio}</span><span class="k">Audios</span></div>
+              <div class="mini-stat"><span class="v">${d.video}</span><span class="k">Videos</span></div>
+              <div class="mini-stat"><span class="v">${d.gif}</span><span class="k">GIFs</span></div>
+              <div class="mini-stat"><span class="v">${d.links}</span><span class="k">Links</span></div>
+              <div class="mini-stat"><span class="v">${d.laugh}</span><span class="k">Risas (jaja/😂)</span></div>
+              <div class="mini-stat"><span class="v">${d.edited}</span><span class="k">Editados</span></div>
+              <div class="mini-stat"><span class="v">${d.deleted}</span><span class="k">Borrados</span></div>
+              <div class="mini-stat"><span class="v">${d.early}</span><span class="k">Mañaneros (5-8h)</span></div>
+              <div class="mini-stat"><span class="v">${d.night}</span><span class="k">Insomnio (0-5h)</span></div>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="panel">
+              <div class="panel-title"><span>Muletillas &amp; Palabras Propias</span></div>
+              <div class="word-cloud">${wordsHtml}</div>
+            </div>
+            <div class="panel">
+              <div class="panel-title"><span>A quién más nombra</span></div>
+              <div class="mention-list">${mentionsHtml}</div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title"><span>Más Joyitas del Archivo 2026</span></div>
+            <div class="extra-quotes">${extraQuotesHtml}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Mount Carousel + Quick-Jump Pills
+    const carousel = document.getElementById("carousel");
+    const memberNav = document.getElementById("member-nav");
+    const counterEl = document.getElementById("slide-counter");
+    const prevBtn = document.getElementById("btn-prev");
+    const nextBtn = document.getElementById("btn-next");
+    let currentIdx = 0;
+
+    CARDS.forEach((c, idx) => {
+      const pill = document.createElement("button");
+      pill.type = "button";
+      pill.className = "member-pill" + (idx === 0 ? " active" : "");
+      pill.textContent = `${c.num} ${c.name}`;
+      pill.style.setProperty("--pill-bg", c.accent);
+      pill.style.setProperty("--pill-fg", c.accentText);
+      pill.addEventListener("click", () => goToSlide(idx));
+      memberNav.appendChild(pill);
+
+      const slide = document.createElement("section");
+      slide.className = "slide";
+      slide.dataset.index = idx;
+      slide.innerHTML = `
+        <div class="card-stage-col">
+          <div class="preview-frame">
+            <div class="preview-scaler">
+              ${createCardHTML(c)}
+            </div>
+          </div>
+          <button class="btn-png" type="button" data-slug="${c.slug}">
+            Descargar PNG (1080×1920) — ${c.name}
+          </button>
+        </div>
+        ${createDossierHTML(c)}
+      `;
+      carousel.appendChild(slide);
+    });
+
+    function updateNavState(idx) {
+      currentIdx = idx;
+      counterEl.textContent = `${String(idx + 1).padStart(2, "0")} / ${CARDS.length}`;
+      prevBtn.disabled = idx === 0;
+      nextBtn.disabled = idx === CARDS.length - 1;
+
+      const pills = memberNav.querySelectorAll(".member-pill");
+      pills.forEach((p, i) => {
+        p.classList.toggle("active", i === idx);
+        if (i === idx) {
+          p.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        }
+      });
+    }
+
+    function goToSlide(idx) {
+      const clamped = Math.max(0, Math.min(CARDS.length - 1, idx));
+      carousel.scrollTo({ left: clamped * carousel.clientWidth, behavior: "smooth" });
+      updateNavState(clamped);
+    }
+
+    prevBtn.addEventListener("click", () => goToSlide(currentIdx - 1));
+    nextBtn.addEventListener("click", () => goToSlide(currentIdx + 1));
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") goToSlide(currentIdx - 1);
+      if (e.key === "ArrowRight") goToSlide(currentIdx + 1);
+      if (e.key === "Escape") document.getElementById("records-modal").classList.remove("open");
+    });
+
+    let scrollTimer = null;
+    carousel.addEventListener("scroll", () => {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        const idx = Math.round(carousel.scrollLeft / Math.max(1, carousel.clientWidth));
+        if (idx !== currentIdx && idx >= 0 && idx < CARDS.length) {
+          updateNavState(idx);
+        }
+      }, 70);
+    });
+
+    updateNavState(0);
+
+    // Records Modal
+    const recordsModal = document.getElementById("records-modal");
+    document.getElementById("btn-open-records").addEventListener("click", () => recordsModal.classList.add("open"));
+    document.getElementById("btn-close-records").addEventListener("click", () => recordsModal.classList.remove("open"));
+    recordsModal.addEventListener("click", (e) => {
+      if (e.target === recordsModal) recordsModal.classList.remove("open");
+    });
+
+    // Exact 1080x1920 PNG Export via Off-screen Unscaled Clone
+    async function renderCardToBlob(slug) {
+      await document.fonts.ready;
+      const sourceEl = document.getElementById(`card-${slug}`);
+      const stage = document.getElementById("export-stage");
+      stage.innerHTML = "";
+
+      const clone = sourceEl.cloneNode(true);
+      clone.removeAttribute("id");
+      clone.style.transform = "none";
+      stage.appendChild(clone);
+
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+      const canvas = await html2canvas(clone, {
+        width: 1080,
+        height: 1920,
+        windowWidth: 1080,
+        windowHeight: 1920,
+        scale: 1,
+        backgroundColor: null,
+        useCORS: true,
+        allowTaint: false,
+        logging: false
+      });
+
+      stage.innerHTML = "";
+
+      return new Promise((resolve, reject) => {
+        canvas.toBlob(
+          (blob) => (blob ? resolve(blob) : reject(new Error("No se pudo generar el PNG."))),
+          "image/png",
+          1.0
+        );
+      });
+    }
+
+    function triggerDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }
+
+    carousel.addEventListener("click", async (ev) => {
+      const btn = ev.target.closest(".btn-png");
+      if (!btn || btn.disabled) return;
+      const slug = btn.dataset.slug;
+      const originalText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "Exportando 1080×1920...";
+      try {
+        const blob = await renderCardToBlob(slug);
+        triggerDownload(blob, `${slug}.png`);
+        btn.textContent = "¡PNG descargado!";
+        setTimeout(() => {
+          btn.textContent = originalText;
+          btn.disabled = false;
+        }, 1600);
+      } catch (err) {
+        console.error(err);
+        btn.textContent = "Error al exportar (ver consola)";
+        btn.disabled = false;
+      }
+    });
+
+    const zipBtn = document.getElementById("btn-download-zip");
+    const zipStatus = document.getElementById("zip-status");
+    zipBtn.addEventListener("click", async () => {
+      if (zipBtn.disabled) return;
+      zipBtn.disabled = true;
+      const originalLabel = zipBtn.textContent;
+      zipBtn.textContent = "Generando ZIP...";
+      try {
+        await document.fonts.ready;
+        const zip = new JSZip();
+        for (let i = 0; i < CARDS.length; i++) {
+          const c = CARDS[i];
+          zipStatus.textContent = `Renderizando ${i + 1} / ${CARDS.length} (${c.name})...`;
+          const blob = await renderCardToBlob(c.slug);
+          zip.file(`${c.slug}.png`, blob);
+        }
+        zipStatus.textContent = "Comprimiendo ZIP...";
+        const zipBlob = await zip.generateAsync({ type: "blob" });
+        triggerDownload(zipBlob, "Premios_Nuevo_Ramal_2026_Wrapped.zip");
+        zipStatus.textContent = "¡14 PNGs listos!";
+        setTimeout(() => (zipStatus.textContent = ""), 4000);
+      } catch (err) {
+        console.error(err);
+        zipStatus.textContent = "Error generando ZIP";
+      } finally {
+        zipBtn.textContent = originalLabel;
+        zipBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
