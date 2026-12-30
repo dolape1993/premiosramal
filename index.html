@@ -1645,7 +1645,7 @@
       const pill = document.createElement("button");
       pill.type = "button";
       pill.className = "member-pill" + (idx === 0 ? " active" : "");
-      pill.textContent = `${c.num} ${c.name}`;
+      pill.textContent = c.name;
       pill.style.setProperty("--pill-bg", c.accent);
       pill.style.setProperty("--pill-fg", c.accentText);
       pill.addEventListener("click", () => goToSlide(idx));
