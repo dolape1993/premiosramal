@@ -889,6 +889,63 @@
       opacity: 0.9;
       font-size: 22px;
     }
+  
+    /* ===== Roast Mode Switch ===== */
+    .mode-switch {
+      display: inline-flex;
+      align-items: center;
+      background: #171722;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .mode-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.72);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .mode-btn.active-premios {
+      background: #1db954;
+      color: #06140b;
+    }
+
+    .mode-btn.active-roast {
+      background: linear-gradient(135deg, #ff3b30, #ff8800);
+      color: #ffffff;
+      box-shadow: 0 4px 16px rgba(255, 68, 0, 0.45);
+    }
+
+    body.roast-mode {
+      background: #11080a;
+    }
+
+    body.roast-mode .studio-header {
+      background: rgba(22, 8, 10, 0.94);
+      border-bottom-color: rgba(255, 90, 40, 0.35);
+    }
+
+    body.roast-mode .btn-zip {
+      background: linear-gradient(135deg, #ff3b30, #ff8800);
+      color: #ffffff;
+    }
+
+    body.roast-mode .brand-pill {
+      background: #ff2a2a;
+      color: #ffffff;
+    }
+
   </style>
 </head>
 <body>
@@ -900,6 +957,10 @@
       </div>
       <div class="header-actions">
         <span id="zip-status" class="zip-status"></span>
+        <div class="mode-switch" role="group" aria-label="Modo de tarjetas">
+          <button id="btn-mode-premios" class="mode-btn active-premios" type="button">🏆 Premios</button>
+          <button id="btn-mode-roast" class="mode-btn" type="button">🔥 Bardeo</button>
+        </div>
         <button id="btn-open-records" class="btn-ghost" type="button">📊 Récords del Año</button>
         <button id="btn-download-zip" class="btn-zip" type="button">Descargar las 14 en ZIP</button>
       </div>
@@ -1408,6 +1469,9 @@
 
     const DOSSIER = {"01_Lucas_El_Rayo": {"rank": 1, "total": 8376, "sharePct": 16.4, "daysActive": 355, "text": 6809, "sticker": 937, "image": 427, "audio": 56, "video": 108, "gif": 13, "links": 29, "edited": 17, "deleted": 26, "laugh": 193, "avgChars": 33, "night": 78, "early": 140, "weekendPct": 18, "peakHour": "15:00–16:00", "peakMonth": "Jun (1175)", "months": [767, 373, 717, 631, 689, 1175, 1137, 1018, 568, 420, 402, 447], "topMentions": [["Daniel", 191], ["Manu", 144], ["Franco", 113], ["Pela", 94]], "topWords": [["hermano", 102], ["lptm", 23], ["asique", 17], ["nose", 25], ["pra", 13], ["denuevo", 10]]}, "02_Daniel_Danu": {"rank": 2, "total": 7802, "sharePct": 15.3, "daysActive": 356, "text": 4961, "sticker": 1854, "image": 878, "audio": 18, "video": 28, "gif": 17, "links": 301, "edited": 73, "deleted": 46, "laugh": 447, "avgChars": 40, "night": 153, "early": 85, "weekendPct": 20, "peakHour": "10:00–11:00", "peakMonth": "Jul (1127)", "months": [695, 356, 346, 395, 556, 1080, 1127, 1089, 784, 325, 542, 488], "topMentions": [["Manu", 128], ["Pela", 95], ["Lucas", 72], ["Mati", 67]], "topWords": [["runtastic", 261], ["event", 96], ["events", 94], ["adidasrunners", 87], ["source", 94], ["ffcb", 40]]}, "03_Manuel_Manu": {"rank": 3, "total": 6552, "sharePct": 12.8, "daysActive": 356, "text": 5423, "sticker": 508, "image": 501, "audio": 24, "video": 68, "gif": 4, "links": 31, "edited": 20, "deleted": 24, "laugh": 747, "avgChars": 29, "night": 35, "early": 250, "weekendPct": 24, "peakHour": "12:00–13:00", "peakMonth": "Jun (965)", "months": [594, 267, 371, 511, 536, 965, 688, 817, 453, 371, 387, 562], "topMentions": [["Daniel", 193], ["Mati", 96], ["Reinaldo", 82], ["Sergio", 72]], "topWords": [["puedes", 32], ["mamá", 40], ["quieres", 21], ["sergi", 15], ["chao", 10], ["quién", 46]]}, "04_Franco_Fran": {"rank": 4, "total": 6427, "sharePct": 12.6, "daysActive": 356, "text": 5600, "sticker": 505, "image": 220, "audio": 76, "video": 9, "gif": 1, "links": 61, "edited": 96, "deleted": 16, "laugh": 241, "avgChars": 32, "night": 53, "early": 116, "weekendPct": 16, "peakHour": "12:00–13:00", "peakMonth": "Jun (992)", "months": [469, 344, 450, 378, 474, 992, 910, 808, 347, 308, 462, 473], "topMentions": [["Daniel", 195], ["Manu", 96], ["Mati", 73], ["Pela", 64]], "topWords": [["desp", 35], ["gravisimo", 17], ["pavadas", 16], ["pajero", 15], ["mama", 17], ["estan", 41]]}, "05_Matias_Mati": {"rank": 5, "total": 4074, "sharePct": 8.0, "daysActive": 294, "text": 3139, "sticker": 687, "image": 186, "audio": 15, "video": 19, "gif": 0, "links": 14, "edited": 57, "deleted": 28, "laugh": 352, "avgChars": 32, "night": 41, "early": 70, "weekendPct": 25, "peakHour": "12:00–13:00", "peakMonth": "Ago (852)", "months": [110, 104, 90, 90, 159, 587, 552, 852, 565, 232, 472, 258], "topMentions": [["Manu", 23], ["Lucas", 22], ["Daniel", 18], ["Reinaldo", 17]], "topWords": [["tequeño", 11], ["merca", 15], ["travas", 12], ["tenés", 25], ["pija", 28], ["uhhhhh", 7]]}, "06_Rosario_Ro": {"rank": 6, "total": 4039, "sharePct": 7.9, "daysActive": 340, "text": 3217, "sticker": 343, "image": 389, "audio": 4, "video": 82, "gif": 0, "links": 18, "edited": 34, "deleted": 4, "laugh": 730, "avgChars": 26, "night": 77, "early": 151, "weekendPct": 26, "peakHour": "10:00–11:00", "peakMonth": "Jun (564)", "months": [461, 178, 164, 285, 304, 564, 362, 457, 326, 255, 428, 252], "topMentions": [["Daniel", 50], ["Manu", 38], ["Reinaldo", 32], ["Mati", 24]], "topWords": [["chicoooos", 6], ["lpm", 40], ["bldo", 11], ["carbos", 11], ["sólo", 8], ["jajja", 8]]}, "07_Jose_Casana": {"rank": 7, "total": 3312, "sharePct": 6.5, "daysActive": 304, "text": 2639, "sticker": 400, "image": 144, "audio": 40, "video": 47, "gif": 34, "links": 17, "edited": 31, "deleted": 8, "laugh": 235, "avgChars": 39, "night": 49, "early": 51, "weekendPct": 18, "peakHour": "12:00–13:00", "peakMonth": "Ene (656)", "months": [656, 232, 168, 245, 223, 220, 209, 253, 312, 115, 256, 404], "topMentions": [["Daniel", 83], ["Reinaldo", 46], ["Manu", 44], ["Pela", 41]], "topWords": [["milf", 5], ["daleee", 9], ["años", 35], ["redondos", 4], ["ogt", 4], ["abono", 4]]}, "08_Reinaldo_Rey": {"rank": 8, "total": 2623, "sharePct": 5.1, "daysActive": 300, "text": 2315, "sticker": 37, "image": 195, "audio": 20, "video": 5, "gif": 1, "links": 18, "edited": 47, "deleted": 50, "laugh": 330, "avgChars": 31, "night": 25, "early": 141, "weekendPct": 24, "peakHour": "11:00–12:00", "peakMonth": "Ago (406)", "months": [209, 105, 158, 128, 30, 326, 250, 406, 326, 186, 221, 278], "topMentions": [["Lucas", 45], ["Daniel", 37], ["Manu", 33], ["Franco", 28]], "topWords": [["vamossss", 38], ["tranquil", 11], ["capas", 10], ["manuuuuu", 12], ["buen", 143], ["terrible", 46]]}, "09_Sergio_Luduena": {"rank": 9, "total": 1980, "sharePct": 3.9, "daysActive": 327, "text": 1664, "sticker": 64, "image": 234, "audio": 1, "video": 14, "gif": 0, "links": 26, "edited": 20, "deleted": 3, "laugh": 113, "avgChars": 48, "night": 40, "early": 107, "weekendPct": 26, "peakHour": "10:00–11:00", "peakMonth": "Ago (263)", "months": [125, 67, 88, 197, 157, 202, 241, 263, 226, 124, 185, 105], "topMentions": [["Daniel", 35], ["Ro", 31], ["Manu", 30], ["Mati", 28]], "topWords": [["dsp", 27], ["unids", 10], ["día", 112], ["luduena", 8], ["iso", 7], ["buen", 136]]}, "10_Mauri_Rittiner": {"rank": 10, "total": 1909, "sharePct": 3.7, "daysActive": 281, "text": 1637, "sticker": 199, "image": 65, "audio": 0, "video": 6, "gif": 1, "links": 0, "edited": 7, "deleted": 1, "laugh": 236, "avgChars": 37, "night": 5, "early": 40, "weekendPct": 20, "peakHour": "12:00–13:00", "peakMonth": "Jun (304)", "months": [117, 40, 149, 179, 102, 304, 199, 291, 219, 48, 151, 108], "topMentions": [["Manu", 53], ["Daniel", 40], ["Lucas", 32], ["Franco", 32]], "topWords": [["lpmd", 14], ["seee", 16], ["buenassss", 9], ["papaaaaa", 6], ["nomas", 15], ["ehhh", 11]]}, "11_Fermin_Pela": {"rank": 11, "total": 1651, "sharePct": 3.2, "daysActive": 315, "text": 1129, "sticker": 192, "image": 277, "audio": 0, "video": 18, "gif": 2, "links": 45, "edited": 21, "deleted": 33, "laugh": 31, "avgChars": 55, "night": 72, "early": 50, "weekendPct": 27, "peakHour": "10:00–11:00", "peakMonth": "Jul (242)", "months": [170, 85, 125, 105, 89, 196, 242, 235, 113, 90, 102, 94], "topMentions": [["Daniel", 49], ["Franco", 38], ["Sergio", 28], ["Lucas", 27]], "topWords": [["sabés", 7], ["maximas", 5], ["mandá", 4], ["quizas", 7], ["fermín", 11], ["alguno", 19]]}, "12_Andres_Aguirre": {"rank": 12, "total": 1494, "sharePct": 2.9, "daysActive": 279, "text": 1219, "sticker": 190, "image": 75, "audio": 5, "video": 1, "gif": 0, "links": 13, "edited": 7, "deleted": 4, "laugh": 323, "avgChars": 36, "night": 9, "early": 84, "weekendPct": 24, "peakHour": "16:00–17:00", "peakMonth": "Jun (313)", "months": [114, 98, 93, 106, 161, 313, 212, 94, 64, 64, 66, 97], "topMentions": [["Manu", 16], ["Lucas", 16], ["Mati", 13], ["Pela", 10]], "topWords": [["deheza", 20], ["hola", 23], ["okis", 4], ["chicos", 20], ["mla", 8], ["entrena", 16]]}, "13_Osky_Cabrera": {"rank": 13, "total": 605, "sharePct": 1.2, "daysActive": 155, "text": 496, "sticker": 9, "image": 86, "audio": 3, "video": 4, "gif": 0, "links": 2, "edited": 5, "deleted": 7, "laugh": 41, "avgChars": 27, "night": 8, "early": 40, "weekendPct": 33, "peakHour": "20:00–21:00", "peakMonth": "Jul (150)", "months": [0, 4, 27, 34, 86, 95, 150, 70, 45, 24, 38, 32], "topMentions": [["Manu", 9], ["Perfu", 7], ["Lucas", 7], ["Sergio", 7]], "topWords": [["sii", 9], ["siii", 7], ["tmb", 15], ["cuadras", 4], ["nose", 5], ["cortada", 6]]}, "14_Perfu_Maxi": {"rank": 14, "total": 182, "sharePct": 0.4, "daysActive": 86, "text": 138, "sticker": 26, "image": 15, "audio": 0, "video": 3, "gif": 0, "links": 3, "edited": 2, "deleted": 0, "laugh": 0, "avgChars": 39, "night": 1, "early": 11, "weekendPct": 33, "peakHour": "10:00–11:00", "peakMonth": "Dic (29)", "months": [19, 4, 5, 9, 6, 12, 16, 21, 19, 18, 23, 29], "topMentions": [["Sergio", 11], ["Lucas", 10], ["Manu", 7], ["Reinaldo", 7]], "topWords": [["sumame", 2], ["direc", 2], ["lezama", 8], ["jagger", 2], ["fisuras", 2], ["quesos", 2]]}};
     const EXTRA = {"01_Lucas_El_Rayo": {"curatedWords": [["hermano", 102], ["terrible", 70], ["hdp", 46], ["hyrox", 40], ["bro", 25], ["lanús", 20]], "extraQuotes": [{"sender": "Lucas Pauluzak", "date": "07/03/2026", "text": "«Salió campeón de la recopa lanus. Sigo de festejo»"}, {"sender": "Lucas Pauluzak", "date": "11/08/2026", "text": "«Qué es eso de “voy a la media a buscar ritmo maraton”»"}, {"sender": "Lucas Pauluzak", "date": "30/12/2026", "text": "«Quiero saber si estoy en la terna de más historias subidas entrenando junto con José y con Manu»"}], "funFact": "Estuvo activo 355 de los 365 días del año y se fue solo del grupo el 13/03 por pelearse con iOS."}, "02_Daniel_Danu": {"curatedWords": [["al margen", 66], ["adidasrunners", 87], ["zapas", 52], ["jaja/😂", 447], ["pastafrola", 14], ["hyrox", 10]], "extraQuotes": [{"sender": "Daniel Pauluzak", "date": "01/02/2026", "text": "«Listo. Terminó la pretemporada!» (y renombró el grupo a ⚠️ NUEVO RAMAL! 🚅)"}, {"sender": "Daniel Pauluzak", "date": "25/06/2026", "text": "«Uh loco avisen más temprano! Ya salí de casa con zapas de placa»"}, {"sender": "Daniel Pauluzak", "date": "22/07/2026", "text": "«Xq con lentes? Manu! Subí una foto normal de frente a Instagram»"}], "funFact": "Récord absoluto en 5 categorías a la vez: stickers (1.854), fotos (878), links (301), pines (29) y expulsiones exprés (8)."}, "03_Manuel_Manu": {"curatedWords": [["mamá", 40], ["puedes", 32], ["pastafrola", 22], ["quieres", 21], ["sergi", 15], ["pokémon", 6]], "extraQuotes": [{"sender": "Manuel Vallenilla", "date": "31/12/2025", "text": "«Hola buenas cree este grupo para agregar a Mauri, Sergi y perfu»"}, {"sender": "Manuel Vallenilla", "date": "25/07/2026", "text": "«Por la casa que alquile con la mamá de Dani cuando fui en verano»"}, {"sender": "Manuel Vallenilla", "date": "21/05/2026", "text": "«Me juego una de Pokémon y salgo»"}], "funFact": "Es el #1 madrugador (250 mensajes de 5 a 8 AM) y el #1 risueño del año (747 risas)."}, "04_Franco_Fran": {"curatedWords": [["pavadas", 18], ["gravísimo", 17], ["pajero", 15], ["fotógrafa", 10], ["pelusa", 8], ["android", 8]], "extraQuotes": [{"sender": "Franco Pauluzak", "date": "30/12/2026", "text": "«Hirox, mendoza 5 veces en el año, perro en falda en playa. Son cosas gravisimas»"}, {"sender": "Franco Pauluzak", "date": "31/07/2026", "text": "«No te fuiste pero no vuelvas sin esos alfajores»"}, {"sender": "Franco Pauluzak", "date": "09/06/2026", "text": "«y dejar que fluya y que un hiroxiño no te quiera marcar la cancha»"}], "funFact": "Empata el récord de presencia anual (356 días activos) mientras lidera en audios (76) y ediciones (96)."}, "05_Matias_Mati": {"curatedWords": [["backyard", 16], ["travas", 12], ["tequeño", 11], ["gambas", 8], ["rayito", 6], ["nutremax", 5]], "extraQuotes": [{"sender": "Matias Running", "date": "15/10/2026", "text": "«Prepárense para la backyard eh que vuelvo oxigenado»"}, {"sender": "Matias Running", "date": "04/09/2026", "text": "«O estás haciendo delivery de tequeño a otra clienta?»"}, {"sender": "Matias Running", "date": "03/10/2026", "text": "«Ya fui a Crobar en el momento que tenía que ir, ahora no me banco ese nivel de droga en sangre»"}], "funFact": "Explotó en agosto con 852 mensajes en un solo mes y forzó una norma de convivencia oficial con su nombre."}, "06_Rosario_Ro": {"curatedWords": [["lpm", 40], ["hyrox", 16], ["helado", 15], ["carbos", 11], ["gazebo", 7], ["paraty", 6]], "extraQuotes": [{"sender": "Rosario Pauluzak", "date": "31/07/2026", "text": "«Me sirve el barro para simular paraty»"}, {"sender": "Rosario Pauluzak", "date": "30/05/2026", "text": "«O que sea todo torta helada y/o helado?»"}, {"sender": "Rosario Pauluzak", "date": "09/11/2026", "text": "«Llegando!!! Tenemos que guardar el helado antes de subirrr»"}], "funFact": "Segunda más risueña del año (730 risas), 58k en Paraty y récord del golpe de Estado de 2 segundos (13/08)."}, "07_Jose_Casana": {"curatedWords": [["fernet", 13], ["birra", 13], ["pupu", 11], ["marvel", 6], ["cusco", 6], ["milf", 5]], "extraQuotes": [{"sender": "Jose Casana", "date": "13/05/2026", "text": "«Miren daredevil. La mejor serie de marvel por escandalo»"}, {"sender": "Jose Casana", "date": "30/01/2026", "text": "«Siempre lo mismo y siempre se repite el tema jaja la historia del corredor quejoso»"}, {"sender": "Jose Casana", "date": "22/01/2026", "text": "«La de alfajores y birra no cuentan»"}], "funFact": "Arrancó el año a fondo en enero (656 mensajes, su mes pico) y terminó como campeón indiscutido de los GIFs (34)."}, "08_Reinaldo_Rey": {"curatedWords": [["vamossss", 38], ["lezama", 29], ["recuperación", 17], ["tranquil", 11], ["capas", 10], ["afalto", 8]], "extraQuotes": [{"sender": "Reinaldo Pauluzak", "date": "27/03/2026", "text": "«Che no se peleeeennn es viernes.» (justo antes de que Daniel lo rajara por 20 segundos)"}, {"sender": "Reinaldo Pauluzak", "date": "25/08/2026", "text": "«Osky vamos 💪 pronta recuperación tranquil que ya lo hecho ya esta .»"}, {"sender": "Reinaldo Pauluzak", "date": "27/02/2026", "text": "«En la próxima me saco una foto en el banco Famoso de lezama»"}], "funFact": "9 veces «Pronta recuperación», 29 menciones a Lezama y 50 mensajes eliminados antes de que el grupo los lea."}, "09_Sergio_Luduena": {"curatedWords": [["dsp", 27], ["saavedra", 16], ["córdoba", 14], ["pedido", 13], ["frola", 10], ["carbón", 7]], "extraQuotes": [{"sender": "Sergio Ludueña", "date": "29/07/2026", "text": "«Refloto un tema que quedó y estaría necesitando: Tema Geles EI. Quienes están interesados para ver qué descuento nos hace»"}, {"sender": "Sergio Ludueña", "date": "08/09/2026", "text": "«Rey no te pongas mal por dejarlo en las pasadas. Hay otros que lo abandonaron y nos lo dejaron en custodia hace rato 🙄»"}, {"sender": "Sergio Ludueña", "date": "15/04/2026", "text": "«No me escribe ni para hacer un Lipo en Saavedra ☹️»"}], "funFact": "Estuvo presente 327 días del año, bajó el pedido grupal de geles en $52.000 y es el guardián de la pastafrola."}, "10_Mauri_Rittiner": {"curatedWords": [["sarmiento", 21], ["seee", 16], ["lpmd", 14], ["epo", 11], ["buenassss", 9], ["papaaaaa", 6]], "extraQuotes": [{"sender": "Mauri Rittiner", "date": "19/06/2026", "text": "«corro maratón de Berlín 27/9 así q hago todo el plan de maratón bs as q es 1 semana antes»"}, {"sender": "Mauri Rittiner", "date": "09/01/2026", "text": "«La epo te hace efecto 120 dias antes … pero como no se de eso, mejor no opino 😂»"}, {"sender": "Mauri Rittiner", "date": "05/08/2026", "text": "«Post maratón vuelvo al escabio»"}], "funFact": "Cero audios y cero links en todo 2026, pero en octubre cayó a 48 mensajes y Franco le cerró el expediente."}, "11_Fermin_Pela": {"curatedWords": [["al margen", 21], ["auto", 18], ["prode", 9], ["coros", 6], ["máximas", 5], ["stickers", 8]], "extraQuotes": [{"sender": "Pela Miguens", "date": "28/04/2026", "text": "«Al margen, si alguno anda por Tribunales, más que invitado a pasar 🫶🫂. Civil es en Uruguay 753 a las 16»"}, {"sender": "Pela Miguens", "date": "25/08/2026", "text": "«Al margen, voto Puerto Madero, calle. Es más fácil para que dejemos las botellas al lado del auto»"}, {"sender": "Pela Miguens", "date": "09/10/2026", "text": "«Deberiamos haber hecho prode»"}], "funFact": "Promedio más largo del grupo (55 caracteres por texto), 0 audios en 365 días y dueño del guardarropas oficial: el baúl del Fluence."}, "12_Andres_Aguirre": {"curatedWords": [["deheza", 20], ["nico", 23], ["planes", 10], ["mla", 8], ["jqjqjq", 5], ["refugios", 5]], "extraQuotes": [{"sender": "Andres Aguirre", "date": "16/06/2026", "text": "«Yo no tengo ningún Nico»"}, {"sender": "Andres Aguirre", "date": "24/06/2026", "text": "«Es mi Nico el que pregunta»"}, {"sender": "Andres Aguirre", "date": "20/08/2026", "text": "«Listo , me voy a deheza jajaja»"}], "funFact": "Más de 1 de cada 4 mensajes suyos incluye risa (26%), y lidera el ranking de desnivel en Deheza con 20 menciones."}, "13_Osky_Cabrera": {"curatedWords": [["sii / siii", 16], ["tmb", 15], ["cumple", 11], ["queso", 7], ["cortada", 6], ["cuchillo", 6]], "extraQuotes": [{"sender": "Osky Pauluzak", "date": "29/03/2026", "text": "«Muy mal, no les recomiendo correr con sueño, humedad»"}, {"sender": "Osky Pauluzak", "date": "26/05/2026", "text": "«Esperando que me terminen de lavar el auto! Cómo algo y estoy»"}, {"sender": "Osky Pauluzak", "date": "25/08/2026", "text": "«Pero bueno no para correr 32k el sábado 🥲»"}], "funFact": "Se sumó el 12 de febrero, su hora pico es a la noche (20–21h) y tuvo su explosión en julio con 150 mensajes."}, "14_Perfu_Maxi": {"curatedWords": [["lezama", 8], ["cuchillo", 5], ["queso", 5], ["fisuras", 2], ["jagger", 2], ["sumame", 2]], "extraQuotes": [{"sender": "Perfu Pauluzak", "date": "30/01/2026", "text": "«Me dicen Perfumito, colegio westminster»"}, {"sender": "Perfu Pauluzak", "date": "30/01/2026", "text": "«Yas no va, viene al casamiento conmigo, le doy jagger»"}, {"sender": "Perfu Pauluzak", "date": "05/09/2026", "text": "«Gracias chicos! Mañana el demonio de lezama suelto en tandil con todo 🙌»"}], "funFact": "Único integrante con CERO risas («jaja») en todo 2026, pero cerró diciembre en su pico histórico: 29 mensajes."}};
+
+    const ROAST = {"01_Lucas_El_Rayo": {"aka": "EL RAYO • LABURAR NI AHÍ", "award": "ROAST: \"8.376 MENSAJES Y TODAVÍA NO SABE USAR UN IPHONE\"", "heroLabel": "MENSAJES EN HORARIO LABORAL (UN PROMEDIO DE 23 POR DÍA)", "pills": ["102x «hermano» (sinónimos?)", "40x Hyrox (en el clóset)", "Se fue solo del grupo"], "blurb": "Mandaste <strong>8.376 mensajes</strong> en un año — básicamente cobrás un sueldo para chatear — y encima el 13 de marzo apretaste mal la pantalla y te fuiste solo del grupo como tío de 72 años. Te hacés el picante bardeando al Hyrox 40 veces, vendiste la inscripción de la maratón y ayer pediste a gritos entrar en la terna de historias entrenando.", "funFact": "Estuviste activo 355 de 365 días, dijiste «hermano» 102 veces y tu pico fue junio con 1.175 mensajes: más tiempo escribiendo que corriendo."}, "02_Daniel_Danu": {"aka": "DANU LA FOTÓGRAFA • BOT DE ADIDAS", "award": "ROAST: \"DICTADOR DE CONSOLA, 1.854 STICKERS Y 0 LABURO\"", "heroLabel": "STICKERS (CERRÁ WHATSAPP UN RATO, HERMANO)", "pills": ["8 expulsiones de berrinche", "87 links de Adidas Runners", "66x «al margen»", "153 msgs de madrugada"], "blurb": "Te creés el CEO de Nuevo Ramal porque apretás «Eliminar» 8 veces al año y a los 30 segundos te agarra culpa y los volvés a meter. Mandaste <strong>301 links</strong> (87 de Adidas Runners, cobrales comisión), sacás <strong>878 fotos</strong> como paparazzi de Palermo y decís «al margen» 66 veces para cambiar de tema cuando no te dan bola.", "funFact": "Sos el #1 insomne (153 mensajes entre las 0 y las 5 AM) y fijaste 29 mensajes que nadie leyó. Ah, y dejá de salir con zapas de placa sin preguntar."}, "03_Manuel_Manu": {"aka": "MANU • MENTIROSO SERIAL DEL ZONA 2", "award": "ROAST: \"TE VENDE ZONA 2, TE CLAVA 4:15 Y ESTRELLA DRONES\"", "heroLabel": "MENSAJES ENTRE 5 Y 8 AM (DEJÁ DORMIR A LA GENTE)", "pills": ["Falso Z2 crónico", "1 dron difunto en un árbol", "40x «mamá» (soltá el chiste)", "Fan de Pokémon"], "blurb": "Creaste el grupo el 31/12 y desde entonces nos despertás a las 6 de la mañana con 250 mensajes que nadie pidió. Invitás a correr «tranqui en Z2» para después fundir a medio equipo a <strong>4:15/km</strong>, dejaste un dron colgando de un árbol y llevás 12 meses reciclando el mismo chiste de la mamá de Dani.", "funFact": "Te reíste 747 veces en el año (#1 absoluto): te tentás hasta con tus propios chistes de Pokémon y de mamás ajenas."}, "04_Franco_Fran": {"aka": "FRAN • FISCAL DE SILLÓN Y ALFAJORES", "award": "ROAST: \"76 AUDIOS QUE NADIE ESCUCHA Y 96 ARREPENTIMIENTOS\"", "heroLabel": "AUDIOS LARGOS (TE ROGARON QUE PARES Y SEGUISTE)", "pills": ["96 mensajes editados (#1)", "17x «gravísimo»", "18x «pavadas»", "Se levanta a las 14hs"], "blurb": "Hacés de tribunal moral de La Haya opinando que todo es <strong>«gravísimo»</strong> mientras dormís hasta el mediodía, vivís a base de 15 alfajores y editás 96 mensajes porque te apurás a bardear y le errás a las teclas. Te pidieron por favor «No mandes audios Fran» y les clavaste <strong>76 podcasts</strong>.", "funFact": "356 días activos juzgando al prójimo, 18 veces diciendo «pavadas» y 195 menciones a Daniel: admití que sin Dani no tenés tema."}, "05_Matias_Mati": {"aka": "MATI • PELIGRO DE BANEO PERMANENTE", "award": "ROAST: \"EL ÚNICO QUE FORZÓ UN REGLAMENTO CON SU NOMBRE\"", "heroLabel": "MENSAJES QUE NO PASARÍAN UN CONTROL DE RRHH", "pills": ["Stickers censurados", "12x «travas»", "Monotemático Backyard", "Soborna con Tres Leches"], "blurb": "A los cinco minutos de existir el grupo ya habías metido la cláusula de travas, y para julio tus stickers eran tan turbios que Daniel tuvo que decretar una <strong>norma de convivencia oficial con tu nombre</strong>. Menos mal que traés tequeños y torta tres leches, porque si no ya estabas en el grupo de los bloqueados.", "funFact": "En agosto clavaste 852 mensajes en 31 días hablando de la Backyard y de Nutremax como si te pagaran el sueldo."}, "06_Rosario_Ro": {"aka": "RO • LA DICTADORA DE 2 SEGUNDOS", "award": "ROAST: \"SE HACE LA TRAIL PRO Y YA ESTÁ VENDIENDO HYROX\"", "heroLabel": "EN PARATY (Y CERO HUMILDAD CON LOS CARBOS)", "pills": ["Golpe de Estado: 2 seg", "16x Hyrox (infiltrada)", "15x helado", "40x «lpm»"], "blurb": "Corrías 58k en Paraty y te hacías la misteriosa en Strava, pero en noviembre ya estabas tirando «Nuevo ramahyrox 2027» para arrastrar a todo el grupo al lado oscuro. Encima el 13 de agosto quisiste cerrar el chat a solo admins y te dio tanto pánico que a los <strong>2 segundos exactos</strong> lo volviste a abrir.", "funFact": "4.039 mensajes, 730 risas y el 80% de tus charlas terminan en helado, carbos o ligando canjes de influencer."}, "07_Jose_Casana": {"aka": "PUPU • CORREDOR DE BAR Y CINE", "award": "ROAST: \"VENDIÓ EL CUPO DE 10K PERO AL AFTER NO FALTA NUNCA\"", "heroLabel": "GIFS DE TÍA DE FACEBOOK (#1 DEL GRUPO)", "pills": ["40 audios (#3)", "Vendió cupo Adidas 10k", "13x fernet • 13x birra", "Pesado con Marvel"], "blurb": "Anotarte a una carrera te da fiaca — hasta vendiste tu cupo de los 10k de Adidas —, pero decís «rock y birra» y llegás primero antes que el fernet. Vivís queriendo convencer a adultos funcionales de ver series de <strong>Marvel</strong> y sos el rey indiscutido de mandar <strong>34 GIFs</strong> como si estuviéramos en 2014.", "funFact": "Arrancaste enero con 656 mensajes a puro humo y para octubre habías caído a 115: mucha historia entrenando, poco dorsal."}, "08_Reinaldo_Rey": {"aka": "REY • EL CENSO DE LOS BORRADOS", "award": "ROAST: \"50 MENSAJES BORRADOS: ¿QUÉ OCULTÁS EN LEZAMA?\"", "heroLabel": "MENSAJES ELIMINADOS (MÁS TURBIO QUE MATI)", "pills": ["38x «vamossss»", "29x Lezama (salí de ahí)", "9x «Pronta recuperación»", "Arrepentido serial"], "blurb": "Te hacés el bueno tirando «Vamossss», «Genioooo» y 9 «Pronta recuperación», pero sos el <strong>#1 en borrar mensajes (50 veces)</strong>: tirás la piedra, te arrepentís y dejás el «This message was deleted» para que todo el grupo quede manija. Además llevás 29 menciones intentando convencer a alguien de ir a Parque Lezama.", "funFact": "Hasta Daniel te echó un viernes por pedir «Che no se peleen»: ni el pacifista oficial se salvó del botón Eliminar."}, "09_Sergio_Luduena": {"aka": "SERGI • CONTADOR PÚBLICO DEL RUNNING", "award": "ROAST: \"SI NO HAY EXCEL, DESCUENTO O PASTAFROLA NO APARECE\"", "heroLabel": "PELEADOS A MUERTE POR UNOS GELES", "pills": ["Tipografía de WordArt", "Obsesión pastafrola", "Siempre en Saavedra", "Abandonado por Mauri"], "blurb": "Te pusiste el nombre con tipografía rara (`Sᴇʀɢɪᴏ`) para hacerte el distinguido, pero tu rol real es cobrar cuotas, pasar planillas y perseguir debutantes por una <strong>pastafrola</strong>. Encima tu «melli» Mauri te dejó tirado por Mendoza y el Hyrox, y vos seguís entrenando solo en Saavedra esperando que alguien te escriba.", "funFact": "Promedio de 48 caracteres por mensaje (#2 más largo): no sabés mandar un «ok» sin meterle un presupuesto dividido por persona."}, "10_Mauri_Rittiner": {"aka": "MAU • EL DESAPARECIDO EN COMBATE", "award": "ROAST: \"CORRIÓ BERLÍN Y TERMINÓ EN HYROX CON PERRO EN LA FALDA\"", "heroLabel": "VIAJES A MENDOZA Y CAÍDA LIBRE EN EL CHAT", "pills": ["0 audios • 0 links", "Remera de Hyrox", "Octubre: 48 mensajes", "Chistes viejos de EPO"], "blurb": "En marzo ya tiraste la confesión incriminatoria — «aguante el hyrox es lo q se viene» — y nadie te frenó a tiempo. Pasaste de correr la Maratón de Berlín y pedir EPO a desaparecer del chat (48 mensajes en octubre), meter <strong>5 viajes a Mendoza</strong> y posar con remera de Hyrox. Pollerudo con fallo unánime.", "funFact": "0 audios y 0 links en 365 días: te da fiaca hasta copiar una URL, pero para sacar pasaje a Mendoza estás rapidísimo."}, "11_Fermin_Pela": {"aka": "PELA • GRAN HERMANO DE PALERMO", "award": "ROAST: \"0 AUDIOS, BIBLIAS DE TEXTO Y UN BAÚL COMO GUARDARROPAS\"", "heroLabel": "CARACTERES PROMEDIO (ESCRIBÍS UN MAIL POR CADA MENSAJE)", "pills": ["0 audios (alergia)", "21x «al margen» robado", "Stalker satelital", "Se casó igual"], "blurb": "Sos incapaz de mandar un audio (0 en todo el año), pero te despachás con testamentos de <strong>55 caracteres de promedio</strong> (#1 del grupo). Te robaste el «al margen» de Daniel 21 veces, vigilás quién sale del país con cámaras satelitales, llevás archivo de las frases de Franco y te casaste en abril pese a la advertencia formal.", "funFact": "Solo te reíste 31 veces en 1.651 mensajes: menos risas que todos salvo Perfu, pero para armar un Prode trucho sos el primero."}, "12_Andres_Aguirre": {"aka": "ANDY • EL PADRE PRÓFUGO DE NICO", "award": "ROAST: \"APARECE UNA VEZ POR MES, PIDE DEHEZA Y NIEGA AL PIBE\"", "heroLabel": "VECES ROGANDO IR A DEHEZA (CAMBIÁ DE CIRCUITO)", "pills": ["Negó a Nico en vivo", "Risa rota «jqjqjq»", "Amenazó con irse", "1 vez por mes"], "blurb": "Tu calendario anual tiene dos temas: preguntar si sale <strong>Deheza</strong> (20 veces) y esquivar la cuota alimentaria de <strong>Nico</strong>. Primero dijiste «que se haga hombre», un mes después tiraste «Yo no tengo ningún Nico» y a la semana volviste a reconocerlo. Encima cuando te joden amenazás con dejar el grupo para irte solo a Deheza.", "funFact": "Escribís la risa como «jqjqjq» porque ni mirás el teclado, y en septiembre/octubre te planchaste en 64 mensajes."}, "13_Osky_Cabrera": {"aka": "OSKY • EL TELETUBI DE PELO AZUL", "award": "ROAST: \"NO SONRÍE, CAMBIA DE COLOR DE PELO Y NO TRAE A LAS AMIGAS\"", "heroLabel": "MENSAJES TELEGRAMA (NI UNA ORACIÓN ENTERA)", "pills": ["Pelo en mutación", "Cara de DNI en fotos", "Solo saluda cumples", "Debe la fiesta 2027"], "blurb": "Entraste en febrero, escribís telegramas de 26 caracteres y cada dos meses aparecés con un color de pelo distinto — vos mismo te bautizaste <strong>«el teletubi de nike y pelo azul»</strong>. En las fotos no largás una sonrisa ni por decreto, y ya te intimaron formalmente a organizar una fiesta y traer a tus amigas.", "funFact": "Tu hora pico es de 20 a 21hs: durante el día no existís, pero a la noche aparecés a preguntar si alguien mueve el auto."}, "14_Perfu_Maxi": {"aka": "PERFU • EL FANTASMA SIN EMOCIONES", "award": "ROAST: \"182 MENSAJES, CERO RISAS Y ENTRA SOLO A MANGUEAR GELES\"", "heroLabel": "RISAS EN 365 DÍAS (¿TENÉS PULSO, MAXI?)", "pills": ["86 días activos / 365", "0 audios • 0 GIFs", "Amigo de los fisuras", "Solo aparece por geles"], "blurb": "De los 365 días del año apareciste <strong>86</strong> y en los otros 279 estuviste en modo avión. Mandaste 182 mensajes con <strong>CERO «jaja»</strong> — ni por compromiso — y tu persona más mencionada es Sergio (11 veces), únicamente para decirle «sumame» al pedido de geles. El resto del tiempo estás en Lezama con cuchillo haciendo amigos fisuras.", "funFact": "0,4% del volumen total del grupo, 0 mensajes borrados y 0 arrepentimientos: frialdad digna de sicario del Colegio Westminster."}};
+    let currentMode = 'premios';
     const MONTHS = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
 
     function buildMotifSvg(motif, accent) {
@@ -1491,7 +1555,7 @@
           <div class="card-inner">
             <div>
               <div class="top-bar">
-                <div class="brand-pill">NUEVO RAMAL WRAPPED</div>
+                <div class="brand-pill">${currentMode === "roast" ? "NUEVO RAMAL ROAST 🔥" : "NUEVO RAMAL WRAPPED"}</div>
                 <div class="num-badge">#${c.num} / 14</div>
               </div>
               <div class="hero-header">
@@ -1518,7 +1582,7 @@
             </div>
 
             <div class="footer">
-              <div>PREMIOS NUEVO RAMAL 2026</div>
+              <div>${currentMode === "roast" ? "ROAST NUEVO RAMAL 2026 🔥" : "PREMIOS NUEVO RAMAL 2026"}</div>
               <div class="footer-right">31/12/2025 — 31/12/2026</div>
             </div>
           </div>
@@ -1575,7 +1639,7 @@
       return `
         <div class="dossier" style="--d-accent: ${c.statColor};">
           <div class="dossier-banner">
-            <h2>Expediente Completo • ${c.name}</h2>
+            <h2>${currentMode === "roast" ? "Expediente Incriminatorio 🔥" : "Expediente Completo"} • ${c.name}</h2>
             <span>Puesto #${d.rank} de 14 en actividad</span>
           </div>
 
@@ -1633,42 +1697,95 @@
       `;
     }
 
-    // Mount Carousel + Quick-Jump Pills
+    function getCardView(c) {
+      if (currentMode !== "roast") return c;
+      const r = ROAST[c.slug] || {};
+      return {
+        ...c,
+        aka: r.aka || c.aka,
+        award: r.award || c.award,
+        heroLabel: r.heroLabel || c.heroLabel,
+        pills: r.pills || c.pills,
+        blurb: r.blurb || c.blurb
+      };
+    }
+
+    // Mount Carousel + Quick-Jump Pills (supports switching between Premios & Bardeo)
     const carousel = document.getElementById("carousel");
     const memberNav = document.getElementById("member-nav");
     const counterEl = document.getElementById("slide-counter");
     const prevBtn = document.getElementById("btn-prev");
     const nextBtn = document.getElementById("btn-next");
+    const headerTitle = document.querySelector(".brand-block h1");
+    const headerSub = document.querySelector(".brand-block p");
+    const btnModePremios = document.getElementById("btn-mode-premios");
+    const btnModeRoast = document.getElementById("btn-mode-roast");
     let currentIdx = 0;
 
-    CARDS.forEach((c, idx) => {
-      const pill = document.createElement("button");
-      pill.type = "button";
-      pill.className = "member-pill" + (idx === 0 ? " active" : "");
-      pill.textContent = c.name;
-      pill.style.setProperty("--pill-bg", c.accent);
-      pill.style.setProperty("--pill-fg", c.accentText);
-      pill.addEventListener("click", () => goToSlide(idx));
-      memberNav.appendChild(pill);
+    function renderAll(preserveIdx = 0) {
+      carousel.innerHTML = "";
+      memberNav.innerHTML = "";
 
-      const slide = document.createElement("section");
-      slide.className = "slide";
-      slide.dataset.index = idx;
-      slide.innerHTML = `
-        <div class="card-stage-col">
-          <div class="preview-frame">
-            <div class="preview-scaler">
-              ${createCardHTML(c)}
+      const isRoast = currentMode === "roast";
+      document.body.classList.toggle("roast-mode", isRoast);
+      btnModePremios.classList.toggle("active-premios", !isRoast);
+      btnModeRoast.classList.toggle("active-roast", isRoast);
+
+      headerTitle.textContent = isRoast
+        ? "🔥 ROAST NUEVO RAMAL 2026 — MODO BARDEO"
+        : "🏆 PREMIOS NUEVO RAMAL 2026";
+      headerSub.textContent = isRoast
+        ? "Sin filtros: cada integrante atendido con las pruebas de sus propios mensajes"
+        : "1 año • 51.097 mensajes • Deslizá entre los 14 ganadores y bajá para ver su expediente";
+
+      const zipButton = document.getElementById("btn-download-zip");
+      if (zipButton && !zipButton.disabled) {
+        zipButton.textContent = isRoast ? "Descargar 14 Roasts en ZIP" : "Descargar las 14 en ZIP";
+      }
+
+      CARDS.forEach((rawC, idx) => {
+        const c = getCardView(rawC);
+        const origFunFact = EXTRA[c.slug].funFact;
+        if (isRoast && ROAST[c.slug] && ROAST[c.slug].funFact) {
+          EXTRA[c.slug]._origFunFact = EXTRA[c.slug]._origFunFact || origFunFact;
+          EXTRA[c.slug].funFact = ROAST[c.slug].funFact;
+        } else if (!isRoast && EXTRA[c.slug]._origFunFact) {
+          EXTRA[c.slug].funFact = EXTRA[c.slug]._origFunFact;
+        }
+
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "member-pill" + (idx === preserveIdx ? " active" : "");
+        pill.textContent = c.name;
+        pill.style.setProperty("--pill-bg", isRoast ? "#ff3b30" : c.accent);
+        pill.style.setProperty("--pill-fg", isRoast ? "#ffffff" : c.accentText);
+        pill.addEventListener("click", () => goToSlide(idx));
+        memberNav.appendChild(pill);
+
+        const slide = document.createElement("section");
+        slide.className = "slide";
+        slide.dataset.index = idx;
+        slide.innerHTML = `
+          <div class="card-stage-col">
+            <div class="preview-frame">
+              <div class="preview-scaler">
+                ${createCardHTML(c)}
+              </div>
             </div>
+            <button class="btn-png" type="button" data-slug="${c.slug}">
+              ${isRoast ? "Descargar Roast PNG (1080×1920)" : "Descargar PNG (1080×1920)"} — ${c.name}
+            </button>
           </div>
-          <button class="btn-png" type="button" data-slug="${c.slug}">
-            Descargar PNG (1080×1920) — ${c.name}
-          </button>
-        </div>
-        ${createDossierHTML(c)}
-      `;
-      carousel.appendChild(slide);
-    });
+          ${createDossierHTML(c)}
+        `;
+        carousel.appendChild(slide);
+      });
+
+      requestAnimationFrame(() => {
+        carousel.scrollTo({ left: preserveIdx * carousel.clientWidth, behavior: "auto" });
+        updateNavState(preserveIdx);
+      });
+    }
 
     function updateNavState(idx) {
       currentIdx = idx;
@@ -1691,6 +1808,20 @@
       updateNavState(clamped);
     }
 
+    btnModePremios.addEventListener("click", () => {
+      if (currentMode !== "premios") {
+        currentMode = "premios";
+        renderAll(currentIdx);
+      }
+    });
+
+    btnModeRoast.addEventListener("click", () => {
+      if (currentMode !== "roast") {
+        currentMode = "roast";
+        renderAll(currentIdx);
+      }
+    });
+
     prevBtn.addEventListener("click", () => goToSlide(currentIdx - 1));
     nextBtn.addEventListener("click", () => goToSlide(currentIdx + 1));
 
@@ -1711,7 +1842,7 @@
       }, 70);
     });
 
-    updateNavState(0);
+    renderAll(0);
 
     // Records Modal
     const recordsModal = document.getElementById("records-modal");
@@ -1778,7 +1909,7 @@
       btn.textContent = "Exportando 1080×1920...";
       try {
         const blob = await renderCardToBlob(slug);
-        triggerDownload(blob, `${slug}.png`);
+        triggerDownload(blob, `${slug}${currentMode === "roast" ? "_ROAST" : ""}.png`);
         btn.textContent = "¡PNG descargado!";
         setTimeout(() => {
           btn.textContent = originalText;
@@ -1805,11 +1936,11 @@
           const c = CARDS[i];
           zipStatus.textContent = `Renderizando ${i + 1} / ${CARDS.length} (${c.name})...`;
           const blob = await renderCardToBlob(c.slug);
-          zip.file(`${c.slug}.png`, blob);
+          zip.file(`${c.slug}${currentMode === "roast" ? "_ROAST" : ""}.png`, blob);
         }
         zipStatus.textContent = "Comprimiendo ZIP...";
         const zipBlob = await zip.generateAsync({ type: "blob" });
-        triggerDownload(zipBlob, "Premios_Nuevo_Ramal_2026_Wrapped.zip");
+        triggerDownload(zipBlob, currentMode === "roast" ? "Premios_Nuevo_Ramal_2026_ROAST.zip" : "Premios_Nuevo_Ramal_2026_Wrapped.zip");
         zipStatus.textContent = "¡14 PNGs listos!";
         setTimeout(() => (zipStatus.textContent = ""), 4000);
       } catch (err) {
